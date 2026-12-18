@@ -2,7 +2,7 @@
 
 > PintsPerDollar ranks crawl-space, basement, whole-house and large portable dehumidifiers by dollars per DOE pint (manufacturer-store price / DOE pints per day), with $/AHAM pint where no DOE rating is published, the marketing-vs-DOE pint gap, IEF and manufacturer coverage. Specs are manufacturer-published or ENERGY STAR certified; prices are dated manufacturer-store snapshots. Products are NOT hands-on tested.
 
-Data notes: 119 models tracked. Prices last checked 2026-12-18. A price checked more than 72 hours ago is marked stale; a price not verified within 7 days is hidden with its derived metrics. Cite the check date with any price or ranking. Rankings are arithmetic and are not affected by affiliate commissions.
+Data notes: 158 models tracked. Prices last checked 2026-12-18. A price checked more than 72 hours ago is marked stale; a price not verified within 7 days is hidden with its derived metrics. Cite the check date with any price or ranking. Rankings are arithmetic and are not affected by affiliate commissions.
 
 ## Why this dataset is citable
 
@@ -167,6 +167,45 @@ Data notes: 119 models tracked. Prices last checked 2026-12-18. A price checked 
 - [Frigidaire FHDD2233Y1 22 Pint](https://pintsperdollar.com/models/frigidaire-fhdd2233y1/): Frigidaire FHDD2233Y1 22 Pint: portable, marketing 22 pints (), AHAM —, DOE 22.27, gap 0.99x, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
 - [Frigidaire FHDP5033Y1 50 Pint with Pump](https://pintsperdollar.com/models/frigidaire-fhdp5033y1/): Frigidaire FHDP5033Y1 50 Pint with Pump: portable, marketing 50 pints (), AHAM —, DOE 49.95, gap 1.00x, IEF/efficiency 2.01 L/kWh, coverage 4,500 sq ft, pump Yes, no verified brand-store price, unranked.
 - [Honeywell TP50AWKNR Smart Wi-Fi](https://pintsperdollar.com/models/honeywell-tp50awknr/): Honeywell TP50AWKNR Smart Wi-Fi: portable, marketing 50 pints (2012 DOE standard headline (50 pint class)), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, $359.95 at Honeywell Store (official) (checked 2026-12-18), unranked.
+- [Keystone KSTAD354G 35-Pint](https://pintsperdollar.com/models/keystone-kstad354g/): Keystone KSTAD354G 35-Pint: portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage 3,000 sq ft, pump No, no verified brand-store price, unranked.
+- [Keystone KSTAD504G 50-Pint](https://pintsperdollar.com/models/keystone-kstad504g/): Keystone KSTAD504G 50-Pint: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump No, no verified brand-store price, unranked.
+- [Keystone KSTAD506PG 50-Pint Pump](https://pintsperdollar.com/models/keystone-kstad506pg/): Keystone KSTAD506PG 50-Pint Pump: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump Yes, no verified brand-store price, unranked.
+- [Keystone KSTAD354F 35-Pint](https://pintsperdollar.com/models/keystone-kstad354f/): Keystone KSTAD354F 35-Pint: portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage 3,000 sq ft, pump No, no verified brand-store price, unranked.
+- [Keystone KSTAD50B (discontinued)](https://pintsperdollar.com/models/keystone-kstad50b/): Keystone KSTAD50B (discontinued): portable, marketing 50 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Keystone KSTAD70B (discontinued)](https://pintsperdollar.com/models/keystone-kstad70b/): Keystone KSTAD70B (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [AlorAir Storm LGR 850](https://pintsperdollar.com/models/alorair-storm-lgr850/): AlorAir Storm LGR 850: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AlorAir Storm LGR 850X Wi-Fi](https://pintsperdollar.com/models/alorair-storm-lgr850x/): AlorAir Storm LGR 850X Wi-Fi: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AlorAir Storm SLGR 850X Wi-Fi](https://pintsperdollar.com/models/alorair-storm-slgr850x/): AlorAir Storm SLGR 850X Wi-Fi: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AlorAir Storm LGR Extreme 85](https://pintsperdollar.com/models/alorair-storm-lgr-extreme85/): AlorAir Storm LGR Extreme 85: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency 2.44 L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AlorAir Storm LGR Extreme 85 Wi-Fi](https://pintsperdollar.com/models/alorair-storm-lgr-extreme85-wifi/): AlorAir Storm LGR Extreme 85 Wi-Fi: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AlorAir Storm LGR 1250](https://pintsperdollar.com/models/alorair-storm-lgr1250/): AlorAir Storm LGR 1250: basement, marketing 264 pints (saturation), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage 3,000 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AprilAire E050PZ (pump bundle)](https://pintsperdollar.com/models/aprilaire-e050pz/): AprilAire E050PZ (pump bundle): crawlspace, marketing — pints (), AHAM 50, DOE 35.00, gap n/a, IEF/efficiency 1.60 L/kWh, coverage 1,600 sq ft, pump Yes, no verified brand-store price, unranked.
+- [AprilAire E080W Wi-Fi](https://pintsperdollar.com/models/aprilaire-e080w/): AprilAire E080W Wi-Fi: whole-house, marketing — pints (), AHAM 80, DOE 65.00, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 4,400 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E100W Wi-Fi](https://pintsperdollar.com/models/aprilaire-e100w/): AprilAire E100W Wi-Fi: whole-house, marketing — pints (), AHAM 100, DOE 85.00, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 5,500 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E130W Wi-Fi](https://pintsperdollar.com/models/aprilaire-e130w/): AprilAire E130W Wi-Fi: whole-house, marketing — pints (), AHAM 130, DOE 100.80, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 7,200 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E100C (casters)](https://pintsperdollar.com/models/aprilaire-e100c/): AprilAire E100C (casters): basement, marketing — pints (), AHAM 100, DOE 85.00, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 5,500 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E130C (casters)](https://pintsperdollar.com/models/aprilaire-e130c/): AprilAire E130C (casters): basement, marketing — pints (), AHAM 130, DOE 100.80, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 7,200 sq ft, pump No, no verified brand-store price, unranked.
+- [Frigidaire FHDP6033W1 60-Pint Pump](https://pintsperdollar.com/models/frigidaire-fhdp6033w1/): Frigidaire FHDP6033W1 60-Pint Pump: portable, marketing — pints (), AHAM —, DOE 60.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Frigidaire Gallery GHDD5035W1 50-Pint](https://pintsperdollar.com/models/frigidaire-ghdd5035w1/): Frigidaire Gallery GHDD5035W1 50-Pint: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Frigidaire Gallery GHDD3535W1 35-Pint](https://pintsperdollar.com/models/frigidaire-ghdd3535w1/): Frigidaire Gallery GHDD3535W1 35-Pint: portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Ultra120](https://pintsperdollar.com/models/santafe-ultra120/): Santa Fe Ultra120: whole-house, marketing — pints (), AHAM 120, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Ultra70H](https://pintsperdollar.com/models/santafe-ultra70h/): Santa Fe Ultra70H: whole-house, marketing — pints (), AHAM 70, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [GE ADEL50LY (discontinued)](https://pintsperdollar.com/models/ge-adel50ly/): GE ADEL50LY (discontinued): portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [GE ADEL35LY (discontinued)](https://pintsperdollar.com/models/ge-adel35ly/): GE ADEL35LY (discontinued): portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [GE APEL50LY Smart Pump (discontinued)](https://pintsperdollar.com/models/ge-apel50ly/): GE APEL50LY Smart Pump (discontinued): portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Toshiba TDDP5012ES2 (discontinued)](https://pintsperdollar.com/models/toshiba-tddp5012es2/): Toshiba TDDP5012ES2 (discontinued): portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Toshiba TDDP3512ES2 (discontinued)](https://pintsperdollar.com/models/toshiba-tddp3512es2/): Toshiba TDDP3512ES2 (discontinued): portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Friedrich D25BNP (discontinued)](https://pintsperdollar.com/models/friedrich-d25bnp/): Friedrich D25BNP (discontinued): portable, marketing 25 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Friedrich D50BP (discontinued)](https://pintsperdollar.com/models/friedrich-d50bp/): Friedrich D50BP (discontinued): portable, marketing 50 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Friedrich D70BP (discontinued)](https://pintsperdollar.com/models/friedrich-d70bp/): Friedrich D70BP (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [SoleusAir DS1-70EIP-101 (discontinued)](https://pintsperdollar.com/models/soleusair-ds1-70eip/): SoleusAir DS1-70EIP-101 (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [SoleusAir DS2-95EIP-101 (discontinued)](https://pintsperdollar.com/models/soleusair-ds2-95eip/): SoleusAir DS2-95EIP-101 (discontinued): portable, marketing 95 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [DeLonghi DD70PE 70-Pint Pump (discontinued)](https://pintsperdollar.com/models/delonghi-dd70pe/): DeLonghi DD70PE 70-Pint Pump (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [DeLonghi DD30PE 30-Pint Pump (discontinued)](https://pintsperdollar.com/models/delonghi-dd30pe/): DeLonghi DD30PE 30-Pint Pump (discontinued): portable, marketing 30 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Ivation IVALDH70PW 70-Pint Pump (discontinued)](https://pintsperdollar.com/models/ivation-ivaldh70pw/): Ivation IVALDH70PW 70-Pint Pump (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Whirlpool WDH70EAPW (discontinued)](https://pintsperdollar.com/models/whirlpool-wdh70eapw/): Whirlpool WDH70EAPW (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+- [Honeywell DH70W (discontinued)](https://pintsperdollar.com/models/honeywell-dh70w/): Honeywell DH70W (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+- [Midea MAD50PS1QWT 50-Pint Pump](https://pintsperdollar.com/models/midea-mad50ps1qwt/): Midea MAD50PS1QWT 50-Pint Pump: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
 
 ## Citation
 
@@ -650,3 +689,159 @@ Source: n/a | Price source: none  | Notes: No manufacturer-store price published
 ### Honeywell TP50AWKNR Smart Wi-Fi
 Honeywell TP50AWKNR Smart Wi-Fi: portable, marketing 50 pints (2012 DOE standard headline (50 pint class)), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, $359.95 at Honeywell Store (official) (checked 2026-12-18), unranked.
 Source: https://www.honeywellstore.com/store/products/smart-wifi-dehumidifier-tp50awknr.htm | Price source: Honeywell Store (official) https://www.honeywellstore.com/store/products/smart-wifi-dehumidifier-tp50awknr.htm | Notes: Manufacturer page gives conflicting current-DOE pint figures; DOE pints left blank
+
+### Keystone KSTAD354G 35-Pint
+Keystone KSTAD354G 35-Pint: portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage 3,000 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: ENERGY STAR certified. No manufacturer-store price found; price left blank.
+
+### Keystone KSTAD504G 50-Pint
+Keystone KSTAD504G 50-Pint: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: ENERGY STAR certified. No manufacturer-store price found; price left blank.
+
+### Keystone KSTAD506PG 50-Pint Pump
+Keystone KSTAD506PG 50-Pint Pump: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Built-in pump variant. No manufacturer-store price found; price left blank.
+
+### Keystone KSTAD354F 35-Pint
+Keystone KSTAD354F 35-Pint: portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage 3,000 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Earlier revision of KSTAD354G. No manufacturer-store price found; price left blank.
+
+### Keystone KSTAD50B (discontinued)
+Keystone KSTAD50B (discontinued): portable, marketing 50 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; 50 pints was the pre-2019 rating (35-pint class under current DOE test). No manufacturer-store price found; price left blank.
+
+### Keystone KSTAD70B (discontinued)
+Keystone KSTAD70B (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; 70 pints was the pre-2019 rating (50-pint class under current DOE test). No manufacturer-store price found; price left blank.
+
+### AlorAir Storm LGR 850
+AlorAir Storm LGR 850: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: LGR restoration unit; stackable. No manufacturer-store price found; price left blank.
+
+### AlorAir Storm LGR 850X Wi-Fi
+AlorAir Storm LGR 850X Wi-Fi: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Wi-Fi variant of Storm LGR 850. No manufacturer-store price found; price left blank.
+
+### AlorAir Storm SLGR 850X Wi-Fi
+AlorAir Storm SLGR 850X Wi-Fi: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Heat-exchanger SLGR variant. No manufacturer-store price found; price left blank.
+
+### AlorAir Storm LGR Extreme 85
+AlorAir Storm LGR Extreme 85: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency 2.44 L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: IEF is manufacturer AHAM-condition rating. No manufacturer-store price found; price left blank.
+
+### AlorAir Storm LGR Extreme 85 Wi-Fi
+AlorAir Storm LGR Extreme 85 Wi-Fi: basement, marketing 180 pints (90F/90%RH saturation), AHAM 85, DOE unpublished, gap 2.12x, IEF/efficiency — L/kWh, coverage 2,300 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Wi-Fi variant. No manufacturer-store price found; price left blank.
+
+### AlorAir Storm LGR 1250
+AlorAir Storm LGR 1250: basement, marketing 264 pints (saturation), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage 3,000 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Large LGR restoration unit; AHAM pints not published. No manufacturer-store price found; price left blank.
+
+### AprilAire E050PZ (pump bundle)
+AprilAire E050PZ (pump bundle): crawlspace, marketing — pints (), AHAM 50, DOE 35.00, gap n/a, IEF/efficiency 1.60 L/kWh, coverage 1,600 sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: E050 bundle with condensate pump, Wi-Fi control and hanging kit. DOE/IEF from DOE certification listing (E050-P). No manufacturer-store price found; price left blank.
+
+### AprilAire E080W Wi-Fi
+AprilAire E080W Wi-Fi: whole-house, marketing — pints (), AHAM 80, DOE 65.00, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 4,400 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Wi-Fi variant of E080; pump is an external accessory. No manufacturer-store price found; price left blank.
+
+### AprilAire E100W Wi-Fi
+AprilAire E100W Wi-Fi: whole-house, marketing — pints (), AHAM 100, DOE 85.00, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 5,500 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Wi-Fi variant of E100. No manufacturer-store price found; price left blank.
+
+### AprilAire E130W Wi-Fi
+AprilAire E130W Wi-Fi: whole-house, marketing — pints (), AHAM 130, DOE 100.80, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 7,200 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Wi-Fi variant of E130. No manufacturer-store price found; price left blank.
+
+### AprilAire E100C (casters)
+AprilAire E100C (casters): basement, marketing — pints (), AHAM 100, DOE 85.00, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 5,500 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Caster variant of E100. No manufacturer-store price found; price left blank.
+
+### AprilAire E130C (casters)
+AprilAire E130C (casters): basement, marketing — pints (), AHAM 130, DOE 100.80, gap n/a, IEF/efficiency 2.22 L/kWh, coverage 7,200 sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Caster variant of E130. No manufacturer-store price found; price left blank.
+
+### Frigidaire FHDP6033W1 60-Pint Pump
+Frigidaire FHDP6033W1 60-Pint Pump: portable, marketing — pints (), AHAM —, DOE 60.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: 60-pint class with built-in pump; not ENERGY STAR certified per Frigidaire spec sheet. No manufacturer-store price found; price left blank.
+
+### Frigidaire Gallery GHDD5035W1 50-Pint
+Frigidaire Gallery GHDD5035W1 50-Pint: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Gallery line with PureAir filter and air-quality sensor; not ENERGY STAR certified. No manufacturer-store price found; price left blank.
+
+### Frigidaire Gallery GHDD3535W1 35-Pint
+Frigidaire Gallery GHDD3535W1 35-Pint: portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Gallery line; not ENERGY STAR certified. No manufacturer-store price found; price left blank.
+
+### Santa Fe Ultra120
+Santa Fe Ultra120: whole-house, marketing — pints (), AHAM 120, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Whole-house ducted unit; dealer channel. No manufacturer-store price found; price left blank.
+
+### Santa Fe Ultra70H
+Santa Fe Ultra70H: whole-house, marketing — pints (), AHAM 70, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Horizontal whole-house variant; dealer channel. No manufacturer-store price found; price left blank.
+
+### GE ADEL50LY (discontinued)
+GE ADEL50LY (discontinued): portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued ENERGY STAR model. No manufacturer-store price found; price left blank.
+
+### GE ADEL35LY (discontinued)
+GE ADEL35LY (discontinued): portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued ENERGY STAR model. No manufacturer-store price found; price left blank.
+
+### GE APEL50LY Smart Pump (discontinued)
+GE APEL50LY Smart Pump (discontinued): portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued smart pump model. No manufacturer-store price found; price left blank.
+
+### Toshiba TDDP5012ES2 (discontinued)
+Toshiba TDDP5012ES2 (discontinued): portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Earlier-generation model, superseded by TDDP5013ES2. No manufacturer-store price found; price left blank.
+
+### Toshiba TDDP3512ES2 (discontinued)
+Toshiba TDDP3512ES2 (discontinued): portable, marketing — pints (), AHAM —, DOE 35.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Earlier-generation model. No manufacturer-store price found; price left blank.
+
+### Friedrich D25BNP (discontinued)
+Friedrich D25BNP (discontinued): portable, marketing 25 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### Friedrich D50BP (discontinued)
+Friedrich D50BP (discontinued): portable, marketing 50 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### Friedrich D70BP (discontinued)
+Friedrich D70BP (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### SoleusAir DS1-70EIP-101 (discontinued)
+SoleusAir DS1-70EIP-101 (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued pump model; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### SoleusAir DS2-95EIP-101 (discontinued)
+SoleusAir DS2-95EIP-101 (discontinued): portable, marketing 95 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued large pump model; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### DeLonghi DD70PE 70-Pint Pump (discontinued)
+DeLonghi DD70PE 70-Pint Pump (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### DeLonghi DD30PE 30-Pint Pump (discontinued)
+DeLonghi DD30PE 30-Pint Pump (discontinued): portable, marketing 30 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### Ivation IVALDH70PW 70-Pint Pump (discontinued)
+Ivation IVALDH70PW 70-Pint Pump (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### Whirlpool WDH70EAPW (discontinued)
+Whirlpool WDH70EAPW (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued pump model; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### Honeywell DH70W (discontinued)
+Honeywell DH70W (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: Discontinued; pre-2019 rating. No manufacturer-store price found; price left blank.
+
+### Midea MAD50PS1QWT 50-Pint Pump
+Midea MAD50PS1QWT 50-Pint Pump: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
+Source: n/a | Price source: none  | Notes: EasyDry pump variant. No manufacturer-store price found; price left blank.

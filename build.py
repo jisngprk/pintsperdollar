@@ -162,6 +162,27 @@ td .sub{font-size:12px;color:var(--muted);white-space:normal;max-width:220px}
 .assump{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:13px;color:var(--muted)}footer a{color:var(--muted)}
 code{background:var(--card);padding:1px 5px;border-radius:4px}
+
+@media (max-width:768px){
+.table-scroll{overflow-x:visible;border:0;border-radius:0}
+#ranking{min-width:0;width:100%}
+#ranking caption{display:block;padding:8px 2px}
+#ranking thead{position:absolute;left:-9999px;top:-9999px}
+#ranking tbody,#ranking tr,#ranking td{display:block;width:100%}
+#ranking tr{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;background:var(--bg)}
+#ranking td{border:0;padding:4px 0;text-align:right;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+#ranking td::before{content:attr(data-label);color:var(--muted);font-size:13px;font-weight:600;text-align:left;flex:0 0 auto}
+#ranking td.cell-rank{display:none}
+#ranking td.cell-model{display:block;text-align:left;padding:2px 0 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+#ranking td.cell-model::before{content:""}
+#ranking td.cell-model .model-name{font-size:16px}
+#ranking td .sub{max-width:none;text-align:right}
+#ranking td.cell-model .sub{text-align:left}
+.spec table{min-width:0;width:100%}
+.spec th,.spec td{white-space:normal;word-break:break-word}
+.filters label{flex:1 1 140px}
+h1{font-size:22px}
+}
 """
 
 JS="""\
@@ -232,16 +253,16 @@ def ranking_table(products,caption):
         rows.append(
          f'<tr data-form="{esc(p.form)}" data-brand="{esc(p.brand)}" data-price="{p.show_price or ""}" '
          f'data-pump="{1 if p.pump else 0}" data-stock="{1 if p.in_stock else 0}" data-name="{esc(p.name.lower())}">'
-         f'<td data-v="{i}">{i}</td>'
-         f'<td data-v="{esc(p.name)}"><a class="model-name" href="/models/{p.slug}/">{esc(p.name)}</a>'
+         f'<td data-label="#" class="cell-rank" data-v="{i}">{i}</td>'
+         f'<td data-label="Model" class="cell-model" data-v="{esc(p.name)}"><a class="model-name" href="/models/{p.slug}/">{esc(p.name)}</a>'
          f'<div class="sub">{esc(p.form)} · pump: {yn(p.pump)} · ductable: {yn(p.duct)}</div></td>'
-         f'<td data-v="{p.per_doe if p.per_doe is not None else ""}">{("$%.2f"%p.per_doe) if p.per_doe is not None else "—"}</td>'
-         f'<td data-v="{p.per_aham if p.per_aham is not None else ""}">{("$%.2f"%p.per_aham) if p.per_aham is not None else "—"}</td>'
-         f'<td data-v="{p.show_price or ""}">{price_cell(p)}</td>'
-         f'<td data-v="{p.doe or ""}">{doe}</td><td data-v="{p.aham or ""}">{num(p.aham)}</td>'
-         f'<td data-v="{p.mkt or ""}">{mkt}</td><td data-v="{p.gap or ""}">{gap}</td>'
-         f'<td data-v="{p.ief or ""}">{num(p.ief,2)}</td><td data-v="{p.cov or ""}">{num(p.cov)}</td>'
-         f'<td data-v="{p.warr or ""}">{num(p.warr)}</td></tr>')
+         f'<td data-label="$/DOE pint" data-v="{p.per_doe if p.per_doe is not None else ""}">{("$%.2f"%p.per_doe) if p.per_doe is not None else "—"}</td>'
+         f'<td data-label="$/AHAM pint" data-v="{p.per_aham if p.per_aham is not None else ""}">{("$%.2f"%p.per_aham) if p.per_aham is not None else "—"}</td>'
+         f'<td data-label="Price" data-v="{p.show_price or ""}">{price_cell(p)}</td>'
+         f'<td data-label="DOE pints/day" data-v="{p.doe or ""}">{doe}</td><td data-label="AHAM pints/day" data-v="{p.aham or ""}">{num(p.aham)}</td>'
+         f'<td data-label="Marketing pints" data-v="{p.mkt or ""}">{mkt}</td><td data-label="Marketing gap" data-v="{p.gap or ""}">{gap}</td>'
+         f'<td data-label="IEF L/kWh" data-v="{p.ief or ""}">{num(p.ief,2)}</td><td data-label="Coverage sq ft" data-v="{p.cov or ""}">{num(p.cov)}</td>'
+         f'<td data-label="Warranty yr" data-v="{p.warr or ""}">{num(p.warr)}</td></tr>')
     heads=[("#","num"),("Model","text"),("$/DOE pint","num"),("$/AHAM pint","num"),("Brand-store price","num"),
            ("DOE pints/day","num"),("AHAM pints/day","num"),("Marketing pints","num"),("Marketing ÷ DOE/AHAM","num"),
            ("IEF / efficiency L/kWh","num"),("Coverage sq ft (mfr)","num"),("Warranty yr","num")]
