@@ -8,7 +8,7 @@
   "citation_examples": [
     "PintsPerDollar (https://pintsperdollar.com/key-figures/), prices checked 2026-12-18."
   ],
-  "generated_at": "2026-12-18T03:18:54Z",
+  "generated_at": "2026-12-18T03:36:51Z",
   "fixture": false,
   "methodology": "https://pintsperdollar.com/methodology/",
   "notes": "Manufacturer-published specs and dated manufacturer-store prices only; not hands-on tested. Prices older than 7 days are withheld (price_usd null).",
@@ -361,7 +361,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": 13.4615,
       "dollars_per_aham_pint": 10.5,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-220ppd-crawl-space-dehumidifier-sentinel-hdi100-white",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-220ppd-crawl-space-dehumidifier-sentinel-hdi100-white",
       "notes": "Manufacturer page spec table contains conflicting 120 AHAM line; 100 AHAM used from headline spec; efficiency COP"
     },
@@ -393,7 +393,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": 17.1286,
       "dollars_per_aham_pint": 13.3222,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Fold.alorair.com%2Fproduct-details%2Falorair-sentinel-whd-100",
       "spec_url": "https://old.alorair.com/product-details/alorair-sentinel-whd-100",
       "notes": "IEF shown is DOE-condition efficiency 2.2 L/kWh (AHAM COP 2.6); ducted gravity drain"
     },
@@ -553,7 +553,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 9.1991,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fcollections%2Fall",
       "spec_url": "https://aloraircrawlspace.com/collections/all",
       "notes": "Gravity drain; price read from official store listing summaries Dec 2026 - recheck before citing"
     },
@@ -585,7 +585,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 9.3077,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-198-ppd-crawl-space-dehumidifiers-sentinel-hd90-white",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-198-ppd-crawl-space-dehumidifiers-sentinel-hd90-white",
       "notes": "Efficiency is manufacturer COP; gravity drain"
     },
@@ -617,7 +617,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 9.6354,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-70-ppd-crawl-space-dehumidifier-with-drain-hose-helios-d35-size-for-1000-sq-ft",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-70-ppd-crawl-space-dehumidifier-with-drain-hose-helios-d35-size-for-1000-sq-ft",
       "notes": "Efficiency is manufacturer COP not DOE IEF; gravity drain"
     },
@@ -649,7 +649,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 10.1966,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-198-ppd-crawl-space-dehumidifiers-sentinel-hdi90-duct-able",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-198-ppd-crawl-space-dehumidifiers-sentinel-hdi90-duct-able",
       "notes": "Efficiency is manufacturer COP; ductable variant price"
     },
@@ -681,7 +681,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 10.6051,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-120-pint-crawl-space-dehumidifier-sentinel-hd55p",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-120-pint-crawl-space-dehumidifier-sentinel-hd55p",
       "notes": "Efficiency is manufacturer COP; pump plus gravity"
     },
@@ -713,7 +713,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 10.628,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-145-ppd-crawl-spaces-dehumidifier-with-pump-and-drain-hose-galaxy-60p-size-for-1800-sq-ft",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-145-ppd-crawl-spaces-dehumidifier-with-pump-and-drain-hose-galaxy-60p-size-for-1800-sq-ft",
       "notes": "Efficiency is manufacturer COP"
     },
@@ -745,7 +745,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 11.3998,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-sentinel-hdi55-blue-crawl-space-dehumidifier",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-sentinel-hdi55-blue-crawl-space-dehumidifier",
       "notes": "Efficiency is manufacturer COP; spec table drain wording conflicts with pump claim - verify"
     },
@@ -777,7 +777,7 @@
       "in_stock": true,
       "dollars_per_doe_pint": null,
       "dollars_per_aham_pint": 12.334,
-      "affiliate_url": null,
+      "affiliate_url": "https://www.awin1.com/cread.php?awinmid=124284&awinaffid=3191713&ued=https%3A%2F%2Faloraircrawlspace.com%2Fproducts%2Falorair-70-ppd-crawl-space-dehumidifier-sentinel-hd35p",
       "spec_url": "https://aloraircrawlspace.com/products/alorair-70-ppd-crawl-space-dehumidifier-sentinel-hd35p",
       "notes": "Efficiency is manufacturer COP; pump lift 19.6 ft per manufacturer"
     },
