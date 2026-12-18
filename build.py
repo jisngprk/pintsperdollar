@@ -50,6 +50,12 @@ COMPARISONS = [
  ("santafe-oasis105","aprilaire-e100"),
  ("alorair-helios-d35","alorair-sentinel-hd35p"),
  ("honeywell-tpfit50pwk","midea-cube-50-pump"),
+ ("waykar-afw20dpm","alorair-sentinel-hd55p"),
+ ("santafe-impact155","aprilaire-e130"),
+ ("hisense-dh5026kp1g","frigidaire-fhdp5033y1"),
+ ("ivation-50pt-pump","homelabs-50pt-wifi-pump"),
+ ("danby-ddr050bjp2wdb","honeywell-tp70pwkn"),
+ ("waykar-cth150pd","shinco-sdz1-150p"),
 ]
 
 DISCLOSURE_SHORT = ("Disclosure: links to brand stores may be affiliate links. If you buy through "
