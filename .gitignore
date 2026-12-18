@@ -1,0 +1,13 @@
+# internal strategy / ops docs — never publish
+STRATEGY*.md
+PLAN.md
+PAID-MARKETING.md
+AFFILIATE-*.md
+OUTREACH*.md
+EVALUATION.md
+NEXT-CATEGORIES.md
+SEO-LOOP.md
+IMPACT-*.md
+*-internal.md
+__pycache__/
+*.pyc

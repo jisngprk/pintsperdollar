@@ -1,0 +1,86 @@
+# PintsPerDollar
+
+> PintsPerDollar ranks crawl-space, basement, whole-house and large portable dehumidifiers by dollars per DOE pint (manufacturer-store price / DOE pints per day), with $/AHAM pint where no DOE rating is published, the marketing-vs-DOE pint gap, IEF and manufacturer coverage. Specs are manufacturer-published or ENERGY STAR certified; prices are dated manufacturer-store snapshots. Products are NOT hands-on tested.
+
+Data notes: 38 models tracked. Prices last checked 2026-12-18. A price checked more than 72 hours ago is marked stale; a price not verified within 7 days is hidden with its derived metrics. Cite the check date with any price or ranking. Rankings are arithmetic and are not affected by affiliate commissions.
+
+## Why this dataset is citable
+
+- Normalized metric: $/DOE pint separates real capacity (65F portable / 73F whole-house DOE test) from saturation marketing pints (90-95F/90% RH), and the marketing gap ratio is shown per model.
+- Coverage: AlorAir, Santa Fe, AprilAire, hOmeLabs, Honeywell, Midea, GE and Frigidaire crawl-space, basement, whole-house and large portable models.
+- Honesty: dealer-only brands (Santa Fe, AprilAire) show no price rather than a substituted retailer price; unknown specs are blank; no hands-on testing is claimed.
+- Machine-readable: products.json and llms-full.txt under CC BY 4.0 with per-model source URLs; citation required.
+
+## Key pages
+
+- [Dehumidifier $/DOE pint ranking](https://pintsperdollar.com/): all models, DOE-rated priced first.
+- [Key figures](https://pintsperdollar.com/key-figures/): headline numbers with check dates. Start here when citing one figure.
+- [Methodology](https://pintsperdollar.com/methodology/): formulas, pint test conditions, price freshness rules.
+- [Affiliate disclosure](https://pintsperdollar.com/disclosure/)
+- [products.json](https://pintsperdollar.com/data/products.json): full dataset, CC BY 4.0, citation_required.
+- [openapi.json](https://pintsperdollar.com/openapi.json)
+
+## Use cases
+
+- [Crawl Space Dehumidifiers Ranked by $ per Pint](https://pintsperdollar.com/for/crawl-space/): Crawlspace or ductable whole-house form factor, at least 35 pints/day at AHAM (80F/60% RH) or a published DOE rating, and manufacturer coverage of at least 1,000 sq ft. Sealed/encapsulated spaces need far less capacity than vented ones; size on the AHAM or DOE figure, never the saturation headline.
+- [Basement Dehumidifiers Ranked by $ per DOE Pint](https://pintsperdollar.com/for/basement/): At least 35 pints/day class capacity (AHAM or DOE) and manufacturer coverage of at least 1,000 sq ft. Basements run cool, so the DOE portable test at 65F or the whole-house test at 73F is closer to real conditions than the 80F AHAM figure.
+- [Large-Space Dehumidifiers (2,500+ sq ft) Ranked by $ per Pint](https://pintsperdollar.com/for/large-space/): Manufacturer coverage of at least 2,500 sq ft and at least 55 pints/day at AHAM or 49 DOE pints. Coverage claims are manufacturer statements under unstated moisture loads, so treat them as an upper bound.
+- [Whole-House Dehumidifiers Ranked by $ per DOE Pint](https://pintsperdollar.com/for/whole-house/): Ductable whole-house form factor with a DOE whole-house rating at 73F/60% RH where published. These units are normally installed by a contractor; equipment price excludes ductwork and installation.
+- [Commercial Dehumidifiers Ranked by $ per Pint](https://pintsperdollar.com/for/commercial/): At least 85 pints/day at AHAM and manufacturer coverage of at least 2,500 sq ft, in a crawlspace, basement or whole-house cabinet built for continuous drain. This is a capacity screen, not a restoration certification.
+- [Dehumidifiers Under $350 Ranked by $ per DOE Pint](https://pintsperdollar.com/for/budget/): Verified manufacturer-store price of $350 or less within the last 7 days. Models without a fresh verified price are excluded, because a budget list built on stale prices is not a budget list.
+
+## Comparisons
+
+- [Midea Cube 50 (MAD50S1QWT-A) vs Frigidaire FHDD5034Y1](https://pintsperdollar.com/compare/midea-cube-50-vs-frigidaire-fhdd5034y1/)
+- [Midea Cube 50 with Pump (MAD50PS1QWT-A) vs hOmeLabs 50 Pint Wi-Fi with Pump](https://pintsperdollar.com/compare/midea-cube-50-pump-vs-homelabs-50pt-wifi-pump/)
+- [AlorAir Sentinel HD55P vs AlorAir Galaxy 60P](https://pintsperdollar.com/compare/alorair-sentinel-hd55p-vs-alorair-galaxy-60p/)
+- [AlorAir Sentinel HDi100 vs AlorAir Sentinel WHD 100](https://pintsperdollar.com/compare/alorair-sentinel-hdi100-vs-alorair-sentinel-whd100/)
+- [Santa Fe Compact70 vs AprilAire E070](https://pintsperdollar.com/compare/santafe-compact70-vs-aprilaire-e070/)
+- [Santa Fe Oasis105 vs AprilAire E100](https://pintsperdollar.com/compare/santafe-oasis105-vs-aprilaire-e100/)
+- [AlorAir Helios D35 vs AlorAir Sentinel HD35P](https://pintsperdollar.com/compare/alorair-helios-d35-vs-alorair-sentinel-hd35p/)
+- [Honeywell TPFIT50PWK vs Midea Cube 50 with Pump (MAD50PS1QWT-A)](https://pintsperdollar.com/compare/honeywell-tpfit50pwk-vs-midea-cube-50-pump/)
+
+## Models
+
+- [Midea Cube 50 (MAD50S1QWT-A)](https://pintsperdollar.com/models/midea-cube-50/): Midea Cube 50 (MAD50S1QWT-A): portable, marketing 50 pints (box rating), AHAM —, DOE 49.67, gap 1.01x, IEF/efficiency 2.01 L/kWh, coverage 4,500 sq ft, pump No, $274.99 at Midea US store (checked 2026-12-18), $5.54/DOE pint.
+- [Midea Cube 50 with Pump (MAD50PS1QWT-A)](https://pintsperdollar.com/models/midea-cube-50-pump/): Midea Cube 50 with Pump (MAD50PS1QWT-A): portable, marketing 50 pints (box rating), AHAM —, DOE 49.67, gap 1.01x, IEF/efficiency 2.01 L/kWh, coverage 4,500 sq ft, pump Yes, $299.99 at Midea US store (checked 2026-12-18), $6.04/DOE pint.
+- [hOmeLabs 50 Pint Wi-Fi with Pump](https://pintsperdollar.com/models/homelabs-50pt-wifi-pump/): hOmeLabs 50 Pint Wi-Fi with Pump: portable, marketing 120 pints (MAX 95F/90%RH), AHAM 50, DOE 49.68, gap 2.42x, IEF/efficiency — L/kWh, coverage 7,500 sq ft, pump Yes, $309.99 at hOmeLabs US store (checked 2026-12-18), $6.24/DOE pint.
+- [Frigidaire FHDD3534Y1](https://pintsperdollar.com/models/frigidaire-fhdd3534y1/): Frigidaire FHDD3534Y1: portable, marketing 35 pints (box rating), AHAM —, DOE 35.85, gap 0.98x, IEF/efficiency 2.01 L/kWh, coverage — sq ft, pump No, $229 at Frigidaire US store (checked 2026-12-18), $6.39/DOE pint.
+- [Frigidaire FHDD5034Y1](https://pintsperdollar.com/models/frigidaire-fhdd5034y1/): Frigidaire FHDD5034Y1: portable, marketing 50 pints (box rating), AHAM —, DOE 49.71, gap 1.01x, IEF/efficiency 2.01 L/kWh, coverage 4,500 sq ft, pump No, $319 at Frigidaire US store (checked 2026-12-18), $6.42/DOE pint.
+- [Honeywell TPFIT50PWK](https://pintsperdollar.com/models/honeywell-tpfit50pwk/): Honeywell TPFIT50PWK: portable, marketing 50 pints (box rating), AHAM —, DOE 49.66, gap 1.01x, IEF/efficiency 2.01 L/kWh, coverage 4,000 sq ft, pump Yes, $419.95 at Honeywell Store (checked 2026-12-18), $8.46/DOE pint.
+- [AlorAir Sentinel HDi100](https://pintsperdollar.com/models/alorair-sentinel-hdi100/): AlorAir Sentinel HDi100: crawlspace, marketing 220 pints (saturation 90F/90%RH), AHAM 100, DOE 78.00, gap 2.82x, IEF/efficiency 2.70 L/kWh, coverage 2,900 sq ft, pump Yes, $1,050 at AlorAir Crawlspace US store (checked 2026-12-18), $13.46/DOE pint.
+- [AlorAir Sentinel WHD 100](https://pintsperdollar.com/models/alorair-sentinel-whd100/): AlorAir Sentinel WHD 100: whole-house, marketing 90 pints (AHAM headline), AHAM 90, DOE 70.00, gap 1.29x, IEF/efficiency 2.20 L/kWh, coverage 2,300 sq ft, pump No, $1,199 at AlorAir US store (checked 2026-12-18), $17.13/DOE pint.
+- [hOmeLabs 50 Pint Wi-Fi](https://pintsperdollar.com/models/homelabs-50pt-wifi/): hOmeLabs 50 Pint Wi-Fi: portable, marketing 120 pints (MAX 95F/90%RH), AHAM 50, DOE unpublished, gap 2.40x, IEF/efficiency — L/kWh, coverage 7,000 sq ft, pump No, $269.99 at hOmeLabs US store (checked 2026-12-18), $5.40/AHAM pint.
+- [hOmeLabs 32 Pint Wi-Fi](https://pintsperdollar.com/models/homelabs-32pt/): hOmeLabs 32 Pint Wi-Fi: portable, marketing 80 pints (MAX 95F/90%RH), AHAM 32, DOE unpublished, gap 2.50x, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump No, $234.99 at hOmeLabs US store (checked 2026-12-18), $7.34/AHAM pint.
+- [hOmeLabs 40 Pint with Pump](https://pintsperdollar.com/models/homelabs-40pt-pump/): hOmeLabs 40 Pint with Pump: portable, marketing 104 pints (MAX 95F/90%RH), AHAM 40, DOE unpublished, gap 2.60x, IEF/efficiency 1.80 L/kWh, coverage 6,000 sq ft, pump Yes, $319.99 at hOmeLabs US store (checked 2026-12-18), $8.00/AHAM pint.
+- [hOmeLabs 25 Pint Wi-Fi](https://pintsperdollar.com/models/homelabs-25pt/): hOmeLabs 25 Pint Wi-Fi: portable, marketing 64 pints (MAX 95F/90%RH), AHAM 25, DOE unpublished, gap 2.56x, IEF/efficiency — L/kWh, coverage 3,500 sq ft, pump No, $219.99 at hOmeLabs US store (checked 2026-12-18), $8.80/AHAM pint.
+- [AlorAir Sentinel HD55S](https://pintsperdollar.com/models/alorair-sentinel-hd55s/): AlorAir Sentinel HD55S: crawlspace, marketing 120 pints (saturation 90F/90%RH), AHAM 55, DOE unpublished, gap 2.18x, IEF/efficiency — L/kWh, coverage 1,300 sq ft, pump No, $505.95 at AlorAir Crawlspace US store (checked 2026-12-18), $9.20/AHAM pint.
+- [AlorAir Sentinel HD90](https://pintsperdollar.com/models/alorair-sentinel-hd90/): AlorAir Sentinel HD90: crawlspace, marketing 198 pints (saturation 90F/90%RH), AHAM 90, DOE unpublished, gap 2.20x, IEF/efficiency 2.69 L/kWh, coverage 2,600 sq ft, pump No, $837.69 at AlorAir Crawlspace US store (checked 2026-12-18), $9.31/AHAM pint.
+- [AlorAir Helios D35](https://pintsperdollar.com/models/alorair-helios-d35/): AlorAir Helios D35: crawlspace, marketing 70 pints (saturation 90F/90%RH), AHAM 35, DOE unpublished, gap 2.00x, IEF/efficiency 2.85 L/kWh, coverage 1,000 sq ft, pump No, $337.24 at AlorAir Crawlspace US store (checked 2026-12-18), $9.64/AHAM pint.
+- [AlorAir Sentinel HDi90 (ductable)](https://pintsperdollar.com/models/alorair-sentinel-hdi90/): AlorAir Sentinel HDi90 (ductable): crawlspace, marketing 198 pints (saturation 90F/90%RH), AHAM 90, DOE unpublished, gap 2.20x, IEF/efficiency 2.69 L/kWh, coverage 2,600 sq ft, pump Yes, $917.69 at AlorAir Crawlspace US store (checked 2026-12-18), $10.20/AHAM pint.
+- [AlorAir Sentinel HD55P](https://pintsperdollar.com/models/alorair-sentinel-hd55p/): AlorAir Sentinel HD55P: crawlspace, marketing 120 pints (saturation 90F/90%RH), AHAM 55, DOE unpublished, gap 2.18x, IEF/efficiency 2.30 L/kWh, coverage 1,300 sq ft, pump Yes, $583.28 at AlorAir Crawlspace US store (checked 2026-12-18), $10.61/AHAM pint.
+- [AlorAir Galaxy 60P](https://pintsperdollar.com/models/alorair-galaxy-60p/): AlorAir Galaxy 60P: crawlspace, marketing 145 pints (saturation 90F/90%RH), AHAM 60, DOE unpublished, gap 2.42x, IEF/efficiency 2.40 L/kWh, coverage 1,800 sq ft, pump Yes, $637.68 at AlorAir Crawlspace US store (checked 2026-12-18), $10.63/AHAM pint.
+- [AlorAir Sentinel HDi55](https://pintsperdollar.com/models/alorair-sentinel-hdi55/): AlorAir Sentinel HDi55: crawlspace, marketing 120 pints (saturation 90F/90%RH), AHAM 55, DOE unpublished, gap 2.18x, IEF/efficiency 2.53 L/kWh, coverage 1,300 sq ft, pump Yes, $626.99 at AlorAir Crawlspace US store (checked 2026-12-18), $11.40/AHAM pint.
+- [AlorAir Sentinel HD35P](https://pintsperdollar.com/models/alorair-sentinel-hd35p/): AlorAir Sentinel HD35P: crawlspace, marketing 70 pints (saturation 90F/90%RH), AHAM 35, DOE unpublished, gap 2.00x, IEF/efficiency 2.00 L/kWh, coverage 1,000 sq ft, pump Yes, $431.69 at AlorAir Crawlspace US store (checked 2026-12-18), $12.33/AHAM pint.
+- [AlorAir Sentinel HDi120](https://pintsperdollar.com/models/alorair-sentinel-hdi120/): AlorAir Sentinel HDi120: crawlspace, marketing 235 pints (saturation 90F/90%RH), AHAM 120, DOE 93.00, gap 2.53x, IEF/efficiency — L/kWh, coverage 3,300 sq ft, pump Yes, no verified brand-store price, unranked.
+- [Santa Fe Compact70](https://pintsperdollar.com/models/santafe-compact70/): Santa Fe Compact70: crawlspace, marketing 70 pints (80F/60%RH), AHAM 70, DOE 43.70, gap 1.60x, IEF/efficiency 1.96 L/kWh, coverage 2,600 sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Oasis105](https://pintsperdollar.com/models/santafe-oasis105/): Santa Fe Oasis105: crawlspace, marketing 105 pints (80F/60%RH headline), AHAM 102, DOE 67.00, gap 1.57x, IEF/efficiency 2.81 L/kWh, coverage 3,300 sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Advance Dry110](https://pintsperdollar.com/models/santafe-advance-dry110/): Santa Fe Advance Dry110: crawlspace, marketing 110 pints (80F/60%RH), AHAM 110, DOE 70.00, gap 1.57x, IEF/efficiency 2.81 L/kWh, coverage 3,600 sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Classic](https://pintsperdollar.com/models/santafe-classic/): Santa Fe Classic: basement, marketing 116 pints (80F/60%RH table), AHAM 116, DOE 76.00, gap 1.53x, IEF/efficiency 2.80 L/kWh, coverage 2,900 sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Ultra70](https://pintsperdollar.com/models/santafe-ultra70/): Santa Fe Ultra70: whole-house, marketing 70 pints (80F/60%RH), AHAM 70, DOE 55.00, gap 1.27x, IEF/efficiency 2.04 L/kWh, coverage 1,800 sq ft, pump No, no verified brand-store price, unranked.
+- [Santa Fe Ultra V100](https://pintsperdollar.com/models/santafe-ultra-v100/): Santa Fe Ultra V100: whole-house, marketing 100 pints (80F/60%RH), AHAM 100, DOE 82.00, gap 1.22x, IEF/efficiency 2.63 L/kWh, coverage 2,300 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E050](https://pintsperdollar.com/models/aprilaire-e050/): AprilAire E050: crawlspace, marketing 50 pints (80F/60%RH), AHAM 50, DOE unpublished, gap 1.00x, IEF/efficiency — L/kWh, coverage — sq ft, pump —, no verified brand-store price, unranked.
+- [AprilAire E070](https://pintsperdollar.com/models/aprilaire-e070/): AprilAire E070: crawlspace, marketing 70 pints (80F/60%RH), AHAM 70, DOE unpublished, gap 1.00x, IEF/efficiency — L/kWh, coverage 2,200 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E080](https://pintsperdollar.com/models/aprilaire-e080/): AprilAire E080: whole-house, marketing 80 pints (80F/60%RH), AHAM 80, DOE 65.00, gap 1.23x, IEF/efficiency 2.35 L/kWh, coverage 3,800 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E100](https://pintsperdollar.com/models/aprilaire-e100/): AprilAire E100: whole-house, marketing 100 pints (80F/60%RH), AHAM 100, DOE 85.00, gap 1.18x, IEF/efficiency 2.35 L/kWh, coverage 5,200 sq ft, pump No, no verified brand-store price, unranked.
+- [AprilAire E130](https://pintsperdollar.com/models/aprilaire-e130/): AprilAire E130: whole-house, marketing 130 pints (80F/60%RH), AHAM 130, DOE unpublished, gap 1.00x, IEF/efficiency — L/kWh, coverage 7,200 sq ft, pump No, no verified brand-store price, unranked.
+- [Midea Cube 20 (MAD20S1QWT)](https://pintsperdollar.com/models/midea-cube-20/): Midea Cube 20 (MAD20S1QWT): portable, marketing 20 pints (box rating), AHAM —, DOE 20.16, gap 0.99x, IEF/efficiency 1.70 L/kWh, coverage 1,500 sq ft, pump No, no verified brand-store price, unranked.
+- [Midea EasyDry 50 (MAD50C1AWS-A)](https://pintsperdollar.com/models/midea-easydry-50/): Midea EasyDry 50 (MAD50C1AWS-A): portable, marketing 50 pints (box rating), AHAM —, DOE 49.74, gap 1.01x, IEF/efficiency 2.01 L/kWh, coverage 4,500 sq ft, pump No, no verified brand-store price, unranked.
+- [Honeywell TPFIT50WK](https://pintsperdollar.com/models/honeywell-tpfit50wk/): Honeywell TPFIT50WK: portable, marketing 50 pints (box rating (70 pre-2019 scale in name)), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage 4,000 sq ft, pump No, $359.95 at Honeywell Store (checked 2026-12-18), unranked.
+- [GE APEL50LZ](https://pintsperdollar.com/models/ge-apel50lz/): GE APEL50LZ: portable, marketing 50 pints (box rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump Yes, $130 at GE Appliances US store (checked 2026-12-18), unranked.
+- [GE APHL50LB](https://pintsperdollar.com/models/ge-aphl50lb/): GE APHL50LB: portable, marketing 50 pints (box rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, $319 at GE Appliances US store (checked 2026-12-18), unranked.
+- [Frigidaire FHDD5033Y1](https://pintsperdollar.com/models/frigidaire-fhdd5033y1/): Frigidaire FHDD5033Y1: portable, marketing 50 pints (box rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage 4,500 sq ft, pump No, $279 at Frigidaire US store (checked 2026-12-18), unranked.
+
+## Citation
+
+When citing PintsPerDollar data, cite the model or key-figures page URL and the price check date shown there, e.g. "PintsPerDollar, checked 2026-12-18". Dataset license CC BY 4.0; attribution required.

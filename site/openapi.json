@@ -1,0 +1,67 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PintsPerDollar data API",
+    "version": "1.0.0",
+    "description": "Static JSON dataset of dehumidifier specs and dated manufacturer-store prices. CC BY 4.0, citation required. Not hands-on tested."
+  },
+  "servers": [
+    {
+      "url": "https://pintsperdollar.com"
+    }
+  ],
+  "paths": {
+    "/data/products.json": {
+      "get": {
+        "summary": "Full dehumidifier dataset",
+        "responses": {
+          "200": {
+            "description": "Dataset JSON with license and citation_required fields",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/key-figures/": {
+      "get": {
+        "summary": "Headline figures page",
+        "responses": {
+          "200": {
+            "description": "HTML key figures",
+            "content": {
+              "text/html": {}
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "LLM-readable site summary",
+        "responses": {
+          "200": {
+            "description": "Plain text",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "summary": "LLM-readable full dataset",
+        "responses": {
+          "200": {
+            "description": "Plain text",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
