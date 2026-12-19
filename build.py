@@ -213,6 +213,8 @@ def load_products(path,now,prices_path=None):
     if len(ids)!=len(set(ids)): raise SystemExit("duplicate model_id in CSV")
     for model_id in sorted(set(offers_by_model)-set(ids)):
         warnings.append(f"prices: model_id {model_id!r} not in products.csv")
+    # Regional-only models stay in data, off the published (US) site.
+    ps=[p for p in ps if not p.offers or any(r in p.offers for r in PUBLISHED_REGIONS)]
     for w in warnings: print(f"warning: {w}",file=sys.stderr)
     return ps
 
