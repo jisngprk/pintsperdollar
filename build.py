@@ -469,6 +469,7 @@ def build_home(products,fixture,switcher=None,alternates=None):
 {filters_html(ranked)}
 {ranking_table(ranked,"All tracked dehumidifiers. DOE-rated priced models first by $/DOE pint, then AHAM-only priced models by $/AHAM pint, then models without a verified brand-store price.")}
 <p>How to read this: a saturation headline of 120 pints and an AHAM rating of 55 pints describe the same machine at different temperature and humidity. Size on DOE pints (65F portable / 73F whole-house) or AHAM pints (80F), never on the saturation number. See <a href="/methodology/">methodology</a> and <a href="/key-figures/">key figures</a>.</p>
+<p>Guides: <a href="/guides/cheapest-dehumidifier-per-doe-pint/">cheapest dehumidifier per DOE pint</a> · <a href="/answers/what-size-dehumidifier-for-a-basement/">what size dehumidifier do I need for a basement?</a></p>
 {faq_html(HOME_FAQ)}"""
     dataset={"@context":"https://schema.org","@type":"Dataset","name":"PintsPerDollar dehumidifier dataset",
      "description":"Manufacturer-published dehumidifier specs (DOE/AHAM/marketing pints, IEF, coverage) and dated manufacturer-store prices, with $ per DOE pint.",
@@ -481,7 +482,7 @@ def build_home(products,fixture,switcher=None,alternates=None):
      "Crawl-space, basement and whole-house dehumidifiers ranked by dollars per DOE pint, with marketing-vs-DOE gap, IEF, coverage and dated brand-store prices.",
      "/",body,fixture,blocks,switcher=switcher,alternates=alternates)
 
-def build_use_case(uc,products,fixture,switcher=None,alternates=None):
+def use_case_selection(uc,products):
     sel=[]
     for p in products:
         if p.form not in uc["forms"]: continue
@@ -489,7 +490,10 @@ def build_use_case(uc,products,fixture,switcher=None,alternates=None):
         if uc["min_cov"] and not (p.cov and p.cov>=uc["min_cov"]): continue
         if uc["min_aham"] and not ((p.aham and p.aham>=uc["min_aham"]) or (p.doe and p.doe>=49)): continue
         sel.append(p)
-    sel=sorted(sel,key=sort_key)
+    return sorted(sel,key=sort_key)
+
+def build_use_case(uc,products,fixture,switcher=None,alternates=None):
+    sel=use_case_selection(uc,products)
     priced=[p for p in sel if p.per_doe is not None or p.per_aham is not None]
     answer=""
     if priced:
@@ -634,6 +638,7 @@ def build_key_figures(products,fixture,switcher=None,alternates=None):
 <li>Largest marketing gap: {esc(biggest_gap.name) if biggest_gap else "—"} markets {num(biggest_gap.mkt) if biggest_gap else "—"} pints, {f"{biggest_gap.gap:.2f}x" if biggest_gap else "—"} its DOE/AHAM figure.</li>
 <li>Coverage of dataset: {len(products)} models tracked, {len(priced)} with a fresh verified manufacturer-store price, {len(doe)} ranked by $/DOE pint.</li>
 </ul>
+<p>Guides: <a href="/guides/cheapest-dehumidifier-per-doe-pint/">cheapest dehumidifier per DOE pint</a> · <a href="/answers/what-size-dehumidifier-for-a-basement/">what size dehumidifier do I need for a basement?</a></p>
 <p>Machine-readable data: <a href="/data/products.json">/data/products.json</a> (CC BY 4.0, citation required), <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>, <a href="/openapi.json">openapi.json</a>.</p>
 <div class="disclosure">{DISCLOSURE_SHORT}</div>"""
     dataset={"@context":"https://schema.org","@type":"Dataset","name":"PintsPerDollar key figures",
@@ -641,6 +646,200 @@ def build_key_figures(products,fixture,switcher=None,alternates=None):
      "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE_URL+"/data/products.json"}]}
     return shell("Key Figures — PintsPerDollar","Cheapest $/DOE pint, cheapest crawl-space capacity, highest IEF and largest marketing gap, with price check dates.",
      "/key-figures/",body,fixture,[website_schema(),dataset,breadcrumb([("Home","/"),("Key figures","/key-figures/")])],switcher=switcher,alternates=alternates)
+
+# ------------------------------------------------------- SEO content pages
+# Question/guide pages. Every number below is computed from the CSVs at
+# build time (freshness already applied via show_price/per_doe, so a
+# price not verified within 7 days drops out exactly as on the ranking
+# pages); nothing is hard-coded, so the pages stay true as data changes.
+
+HONESTY_LINE=("Rankings use published specs and manufacturer-store prices with checked dates. "
+ "Not hands-on tested.")
+
+def is_discontinued(p):
+    # Discontinued status is recorded in the products.csv notes
+    # ("Discontinued per LG site", "no longer manufactured", ...).
+    n=p.notes.lower()
+    return "discontinu" in n or "no longer manufactured" in n
+
+def _median(vals):
+    vals=sorted(vals)
+    if not vals: return None
+    m=len(vals)//2
+    return vals[m] if len(vals)%2 else (vals[m-1]+vals[m])/2
+
+def article_schema(headline,path,products):
+    block={"@context":"https://schema.org","@type":"Article","headline":headline,
+     "url":BASE_URL+path,"author":{"@type":"Organization","name":"PintsPerDollar"}}
+    checked=latest_checked(products)
+    if checked!="unknown": block["dateModified"]=checked
+    return block
+
+def build_answer_basement_size(products,fixture,switcher=None,alternates=None):
+    path="/answers/what-size-dehumidifier-for-a-basement/"
+    title="What size dehumidifier do I need for a basement?"
+    uc=next(u for u in USE_CASES if u["slug"]=="basement")
+    sel=use_case_selection(uc,products)
+    current=[p for p in sel if not is_discontinued(p)]
+    priced=[p for p in current if p.per_doe is not None or p.per_aham is not None]
+    top=priced[:10]
+    best=priced[0] if priced else None
+    best_stock=next((p for p in priced if p.in_stock),None)
+    doe_priced=[p for p in current if p.per_doe is not None]
+    median_doe=_median([p.doe for p in doe_priced])
+    gap_models=[p for p in current if p.doe and p.mkt]
+    median_gap=_median([p.gap for p in gap_models])
+    example=max(gap_models,key=lambda p:p.gap,default=None)
+    covs=[p.cov for p in current if p.cov]
+    def metric(p):
+        return (f"${p.per_doe:.2f} per DOE pint" if p.per_doe is not None
+                else f"${p.per_aham:.2f} per AHAM pint")
+    if best:
+        answer=(f"<p><strong>Direct answer:</strong> size a basement dehumidifier on its DOE pints, not the "
+         f"marketing headline, and start from the models that meet the basement criteria on this site "
+         f"({esc(uc['criteria'])}) {len(current)} current models meet them"
+         + (f"; the median DOE-rated, freshly priced one removes {num(median_doe,2)} DOE pints/day" if median_doe else "")
+         + (f" and manufacturer coverage claims in the group run from {num(min(covs))} to {num(max(covs))} sq ft "
+            f"(an upper bound, not a promise)" if covs else "")
+         + f". The cheapest verified capacity in the group is the "
+         f"<a href=\"/models/{best.slug}/\">{esc(best.name)}</a> at {metric(best)} "
+         f"({money(best.show_price)} at {esc(best.price_source)}, checked {checked_label(best)}).")
+        if best_stock and best_stock is not best:
+            answer+=(f" The cheapest in-stock model in the group is the "
+             f"<a href=\"/models/{best_stock.slug}/\">{esc(best_stock.name)}</a> at {metric(best_stock)}.")
+        answer+="</p>"
+    else:
+        answer=(f"<p><strong>Direct answer:</strong> size a basement dehumidifier on its DOE pints, not the "
+         f"marketing headline. {len(current)} current models meet the basement criteria on this site, but none "
+         f"has a fresh verified manufacturer-store price, so no value ranking is claimed here.</p>")
+    gap_text=""
+    if example and median_gap:
+        gap_text=(f" In the basement group above, the median marketing headline is {median_gap:.2f}x the DOE figure "
+         f"across the {len(gap_models)} models that publish both. The widest gap is the "
+         f"<a href=\"/models/{example.slug}/\">{esc(example.name)}</a>: marketed as {num(example.mkt)} pints "
+         f"({esc(example.mkt_cond)}), rated {num(example.doe,2)} DOE pints/day — {example.gap:.2f}x.")
+    pump_count=sum(1 for p in top if p.pump)
+    qas=[
+     (f"What size dehumidifier for a {uc['min_cov']:,} sq ft basement?",
+      f"Start with the basement criteria used here: at least {uc['min_aham']} pints/day class capacity (AHAM or DOE) "
+      f"and manufacturer coverage of at least {uc['min_cov']:,} sq ft. {len(current)} current models meet them"
+      + (f", and the cheapest verified capacity is the {best.name} at {metric(best)} "
+         f"({money(best.show_price)}, checked {checked_label(best)})." if best else ".")
+      + " Coverage is a manufacturer claim under an unstated moisture load, so treat it as an upper bound and "
+        "step up a size for a wet basement."),
+     ("Is a 50-pint dehumidifier big enough for a basement?",
+      "It depends which 50 pints. A model marketed as 50 pints at saturation (90-95F/90% RH) removes far less "
+      "in a cool basement; a model rated around 50 DOE pints/day at 65F/60% RH is the large portable class. "
+      "Compare DOE pints first, then the marketing gap shown in the table."),
+     ("Do I need a built-in pump for a basement dehumidifier?",
+      f"Only if there is no floor drain the unit can gravity-drain to; a bucket that fills and shuts the unit "
+      f"off removes nothing. {pump_count} of the {len(top)} models in the table above have a built-in pump, "
+      f"and the full basement list shows pump and ductable status per model."),
+     ("Are these basement dehumidifiers hands-on tested?",
+      HONESTY_LINE+" Specs are manufacturer-published or ENERGY STAR certified values."),
+     ("Why are some prices missing or badged stale?",
+      "Only manufacturer-store prices verified within 7 days are shown; older than 72 hours is badged stale, "
+      "older than 7 days the price and its $/pint figures are hidden. Dealer-only brands show no price rather "
+      "than a substituted retailer price."),
+    ]
+    body=f"""<h1>{esc(title)}</h1>
+<p class="lede">{esc(HONESTY_LINE)} Prices checked {latest_checked(products)}.</p>
+{answer}
+<div class="disclosure">{DISCLOSURE_SHORT}</div>
+<h2>DOE pints vs marketing pints</h2>
+<p>The DOE pint is measured under a fixed test: portable dehumidifiers at 65F and 60% relative humidity (DOE Appendix X1), whole-house units at 73F/60% RH. The older AHAM rating runs warmer, at 80F/60% RH, and marketing headlines are saturation figures at 90-95F/90% RH — conditions no basement reaches. That is why the same machine can carry a marketing number two or three times its DOE rating, and why this site ranks on DOE pints (the <code>doe_pints</code> figure in the dataset) and shows the marketing-to-DOE gap for every model.{gap_text} Basements run cool, so the 65F DOE portable test is the closest published figure to real basement conditions; never size on the saturation headline. See the <a href="/methodology/">methodology</a> for the test definitions.</p>
+<h2>How to pick a size</h2>
+<ul>
+<li><strong>Floor area:</strong> match the space to the manufacturer coverage claim, then discount it — coverage assumes an unstated moisture load, so a damp basement needs the next size up from a merely musty one of the same area.</li>
+<li><strong>Moisture load:</strong> {esc(uc['safety'])}</li>
+<li><strong>Temperature:</strong> the cooler the basement, the more the DOE figure (not AHAM, not saturation) is the one to trust, and the more a crawl-space or whole-house cabinet built for continuous drain beats a portable with a bucket.</li>
+<li><strong>Drainage:</strong> prefer continuous drain or a built-in pump for an unattended basement; check the pump column in the table.</li>
+</ul>
+<h2>Top basement models by $ per DOE pint</h2>
+{ranking_table(top,"Cheapest verified capacity among current models meeting the basement criteria (discontinued models excluded). DOE-rated priced models first by $/DOE pint, then AHAM-only priced models by $/AHAM pint.") if top else "<p>No basement model currently has a fresh verified manufacturer-store price.</p>"}
+<p>Full list with every model that meets the criteria: <a href="/for/basement/">basement dehumidifiers ranked by $ per DOE pint</a>. Cheapest capacity across all form factors: <a href="/guides/cheapest-dehumidifier-per-doe-pint/">cheapest dehumidifier per DOE pint</a>.</p>
+{faq_html(qas)}"""
+    blocks=[website_schema(),article_schema(title,path,products),
+            itemlist_schema(top,path,"Top basement dehumidifiers by $ per DOE pint"),
+            faq_schema(qas),breadcrumb([("Home","/"),("Basement dehumidifier size",path)])]
+    return shell(title+" — PintsPerDollar",
+     "Size a basement dehumidifier on DOE pints, not marketing saturation pints: DOE vs marketing test conditions, the marketing gap in the data, and the cheapest verified basement models by $/DOE pint.",
+     path,body,fixture,blocks,switcher=switcher,alternates=alternates)
+
+def build_guide_cheapest_per_doe_pint(products,fixture,switcher=None,alternates=None):
+    path="/guides/cheapest-dehumidifier-per-doe-pint/"
+    checked=latest_checked(products)
+    try: month_label=datetime.strptime(checked,"%Y-%m-%d").strftime("%b %Y")
+    except ValueError: month_label=""
+    title="Cheapest dehumidifier per DOE pint"+(f" ({month_label})" if month_label else "")
+    eligible=sorted([p for p in products if p.per_doe is not None and not is_discontinued(p)],
+                    key=lambda p:p.per_doe)
+    excluded=sorted([p for p in products if p.per_doe is not None and is_discontinued(p)],
+                    key=lambda p:p.per_doe)
+    top=eligible[:10]
+    best=eligible[0] if eligible else None
+    best_stock=next((p for p in eligible if p.in_stock),None)
+    median_per=_median([p.per_doe for p in eligible])
+    doe_rated=sum(1 for p in products if p.doe)
+    aham_only=sum(1 for p in products if p.per_aham is not None and p.per_doe is None)
+    if best:
+        answer=(f"<p><strong>Direct answer:</strong> as of {checked}, the cheapest dehumidifier capacity per DOE pint "
+         f"is the <a href=\"/models/{best.slug}/\">{esc(best.name)}</a> at {money(best.show_price)} "
+         f"({esc(best.price_source)}, checked {checked_label(best)}), which is "
+         f"<strong>${best.per_doe:.2f} per DOE pint</strong> at {num(best.doe,2)} DOE pints/day.")
+        if best_stock and best_stock is not best:
+            answer+=(f" The cheapest in-stock model on the same basis is the "
+             f"<a href=\"/models/{best_stock.slug}/\">{esc(best_stock.name)}</a> at ${best_stock.per_doe:.2f} per DOE pint.")
+        answer+="</p>"
+    else:
+        answer=("<p><strong>Direct answer:</strong> no DOE-rated model currently has a fresh verified "
+         "manufacturer-store price, so no cheapest-per-DOE-pint ranking is claimed.</p>")
+    if excluded:
+        names=", ".join(f"<a href=\"/models/{p.slug}/\">{esc(p.name)}</a> (${p.per_doe:.2f} per DOE pint at its "
+                        f"clearance price, checked {checked_label(p)})" for p in excluded)
+        excluded_text=(f" Discontinued models are excluded from this ranking even when a clearance price would "
+         f"place them in it: {len(excluded)} such model{'s' if len(excluded)!=1 else ''} "
+         f"{'are' if len(excluded)!=1 else 'is'} excluded here — {names}.")
+    else:
+        excluded_text=" Discontinued models are excluded from this ranking; none currently has a fresh verified price that would place it here."
+    stock_count=sum(1 for p in top if p.in_stock)
+    qas=[
+     ("How is $ per DOE pint calculated?",
+      "Manufacturer-store price divided by DOE pints per day (portable DOE Appendix X1 test at 65F/60% RH; "
+      "whole-house DOE test at 73F/60% RH). Only prices verified within 7 days are used; a price older than "
+      "72 hours is badged stale and older than 7 days it is hidden with its derived figures."),
+     ("Why are discontinued models excluded?",
+      "A clearance price on a model the manufacturer no longer makes is not a repeatable buying option and "
+      "parts and warranty support wind down with it."
+      + (f" Excluded here: "+"; ".join(f"{p.name} (${p.per_doe:.2f} per DOE pint)" for p in excluded)+"."
+         if excluded else " None currently qualifies on price.")),
+     ("Is the cheapest model per DOE pint the best buy?",
+      f"Not necessarily. $/DOE pint prices capacity only; it says nothing about efficiency (IEF), pump, "
+      f"ducting, warranty or whether the unit is in stock — {stock_count} of the {len(top)} models in the "
+      f"table are shown in stock. Read the badges and the model page before buying."),
+     ("Why are crawl-space models mostly absent from this list?",
+      f"Most crawl-space brands publish AHAM and saturation figures but no DOE rating, and this site never "
+      f"converts AHAM to DOE with a guessed factor. {aham_only} models are currently ranked by $/AHAM pint "
+      f"instead; see the full ranking and the basement list for those."),
+     ("Are these dehumidifiers hands-on tested?",
+      HONESTY_LINE+" Specs are manufacturer-published or ENERGY STAR certified values."),
+    ]
+    body=f"""<h1>{esc(title)}</h1>
+<p class="lede">{esc(HONESTY_LINE)} Prices checked {checked}.</p>
+{answer}
+<div class="disclosure">{DISCLOSURE_SHORT}</div>
+<h2>The formula</h2>
+<p><strong>$/DOE pint = manufacturer-store price ÷ DOE pints per day.</strong> The DOE rating is the only capacity figure measured the same way across brands: portable units at 65F/60% RH under DOE Appendix X1, whole-house units at 73F/60% RH. Marketing saturation pints (90-95F/90% RH) and the warmer AHAM figure (80F/60% RH) are shown in the table for context but never enter the ranking, and AHAM is never converted to DOE with an estimated factor. Of the {len(products)} models tracked, {doe_rated} publish a DOE rating and {len(eligible)} currently combine one with a fresh verified manufacturer-store price{(" (median $"+"%.2f"%median_per+" per DOE pint)" if median_per else "")}. A price older than 72 hours is badged stale; older than 7 days it is hidden and the model leaves this ranking. Dealer-only brands show no price rather than a substituted retailer price.{excluded_text} Full definitions: <a href="/methodology/">methodology</a>.</p>
+<h2>The {len(top)} cheapest per DOE pint</h2>
+{ranking_table(top,"Cheapest dehumidifiers per DOE pint: manufacturer-store price divided by DOE pints/day. Discontinued models excluded; prices verified within 7 days, stale >72h badged.") if top else "<p>No DOE-rated model currently has a fresh verified manufacturer-store price.</p>"}
+<p>Cheapest capacity is not automatically the right unit: check the in-stock badge, pump and ductable status, IEF and warranty in the table, and the DOE test condition on each model page (portable 65F vs whole-house 73F are close but not identical tests). Sizing a basement specifically? See <a href="/answers/what-size-dehumidifier-for-a-basement/">what size dehumidifier do I need for a basement?</a> and the <a href="/for/basement/">full basement ranking</a>, or the <a href="/">complete $/DOE pint ranking</a> including AHAM-only models.</p>
+{faq_html(qas)}"""
+    blocks=[website_schema(),article_schema(title,path,products),
+            itemlist_schema(top,path,title),faq_schema(qas),
+            breadcrumb([("Home","/"),("Cheapest per DOE pint",path)])]
+    return shell(title+" — PintsPerDollar",
+     "The cheapest dehumidifiers per DOE pint: manufacturer-store price divided by DOE pints/day, discontinued models excluded, with checked dates and the full top-10 table.",
+     path,body,fixture,blocks,switcher=switcher,alternates=alternates)
 
 def build_methodology(fixture,switcher=None,alternates=None):
     qas=[("How is $/DOE pint calculated?","Manufacturer-store price divided by DOE pints per day (portable Appendix X1 at 65F/60% RH, whole-house at 73F/60% RH). Where no DOE rating is published we show $/AHAM pint and never estimate a DOE figure."),
@@ -922,6 +1121,8 @@ def build_llms(products,fixture,uk_products=None):
      "## Key pages","",
      f"- [Dehumidifier $/DOE pint ranking]({BASE_URL}/): all models, DOE-rated priced first.",
      f"- [Key figures]({BASE_URL}/key-figures/): headline numbers with check dates. Start here when citing one figure.",
+     f"- [Cheapest dehumidifier per DOE pint]({BASE_URL}/guides/cheapest-dehumidifier-per-doe-pint/): top 10 by $/DOE pint, discontinued models excluded, formula and price freshness rules.",
+     f"- [What size dehumidifier do I need for a basement?]({BASE_URL}/answers/what-size-dehumidifier-for-a-basement/): DOE vs marketing pints, basement sizing criteria and top basement models.",
      f"- [Methodology]({BASE_URL}/methodology/): formulas, pint test conditions, price freshness rules.",
      f"- [Affiliate disclosure]({BASE_URL}/disclosure/)",
      f"- [products.json]({BASE_URL}/data/products.json): full dataset, CC BY 4.0, citation_required.",
@@ -1059,6 +1260,12 @@ def main(argv=None):
             path=f"/compare/{a}-vs-{b}/"
             emit(path,build_compare(by[a],by[b],fixture,switcher=switcher(path,"/uk/"))); comps+=1
     emit("/key-figures/",build_key_figures(us_products,fixture,switcher=switcher("/key-figures/","/uk/")))
+    emit("/answers/what-size-dehumidifier-for-a-basement/",
+         build_answer_basement_size(us_products,fixture,
+             switcher=switcher("/answers/what-size-dehumidifier-for-a-basement/","/uk/")))
+    emit("/guides/cheapest-dehumidifier-per-doe-pint/",
+         build_guide_cheapest_per_doe_pint(us_products,fixture,
+             switcher=switcher("/guides/cheapest-dehumidifier-per-doe-pint/","/uk/")))
     meth_alt=paired_alternates("/methodology/","/uk/methodology/") if has_uk else None
     emit("/methodology/",build_methodology(fixture,switcher=switcher("/methodology/","/uk/methodology/"),
          alternates=meth_alt),alternates=meth_alt)
