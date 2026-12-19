@@ -299,13 +299,8 @@ HOME_FAQ=[
 def itemlist_schema(products,path,name):
     items=[]
     for i,p in enumerate(products,1):
-        prod={"@type":"Product","name":p.name,"brand":{"@type":"Brand","name":p.brand},
-              "url":BASE_URL+f"/models/{p.slug}/","category":"Dehumidifier"}
-        if p.show_price:
-            prod["offers"]={"@type":"Offer","price":p.show_price,"priceCurrency":"USD",
-             "availability":"https://schema.org/InStock" if p.in_stock else "https://schema.org/OutOfStock",
-             "url":p.store_url or BASE_URL+f"/models/{p.slug}/"}
-        items.append({"@type":"ListItem","position":i,"item":prod})
+        items.append({"@type":"ListItem","position":i,"name":p.name,
+                      "url":BASE_URL+f"/models/{p.slug}/"})
     return {"@context":"https://schema.org","@type":"ItemList","name":name,"url":BASE_URL+path,"itemListElement":items}
 
 def build_home(products,fixture):
@@ -432,7 +427,7 @@ def build_model(p,products,fixture):
          "availability":"https://schema.org/InStock" if p.in_stock else "https://schema.org/OutOfStock",
          "url":p.store_url or BASE_URL+f"/models/{p.slug}/"}
     path=f"/models/{p.slug}/"
-    blocks=[website_schema(),prod,faq_schema(qas),breadcrumb([("Home","/"),(p.name,path)])]
+    blocks=[website_schema()]+([prod] if p.show_price else [])+[faq_schema(qas),breadcrumb([("Home","/"),(p.name,path)])]
     return shell(f"{p.name} $/DOE Pint, IEF, Coverage — PintsPerDollar",
      f"{p.name}: {num(p.doe,2) if p.doe else num(p.aham)} pints/day, IEF {num(p.ief,2)}, coverage {num(p.cov)} sq ft, marketing gap and dated brand-store price.",
      path,body,fixture,blocks)
