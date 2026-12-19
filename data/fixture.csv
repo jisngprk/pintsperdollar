@@ -1,8 +1,8 @@
 # FIXTURE DATA - fake models for build verification only. Do NOT publish.
 # Build: python3 build.py --csv data/fixture.csv --now 2026-12-18T15:00:00Z --out /tmp/pints-fixture
 # beta checked 2026-12-14 (>72h stale), gamma checked 2026-12-08 (>7d hidden), delta no price.
-model_id,brand,model,form_factor,marketing_pints,marketing_condition,aham_pints,doe_pints,doe_condition,ief_l_per_kwh,coverage_sqft,pump,ductable,energy_star,warranty_years,weight_lb,price_usd,price_source,price_url,price_checked_at,in_stock,affiliate_url,spec_url,notes
-fixture-alpha,FixtureBrand,Alpha 50 (FIXTURE),portable,120,MAX 95F/90%RH,55,49.5,DOE 65F,2.01,4500,true,false,true,2,40,250,Fixture Store,https://example.com/alpha,2026-12-18T14:00:00Z,true,,https://example.com/alpha,FIXTURE
-fixture-beta,FixtureBrand,Beta 55 (FIXTURE),crawlspace,120,saturation,55,,,2.3,1300,true,false,,6,42,550,Fixture Store,https://example.com/beta,2026-12-14T14:00:00Z,true,,https://example.com/beta,FIXTURE stale
-fixture-gamma,FixtureBrand,Gamma 90 (FIXTURE),crawlspace,198,saturation,90,70,DOE 73F,2.2,2600,false,true,,6,70,1100,Fixture Store,https://example.com/gamma,2026-12-08T14:00:00Z,true,,https://example.com/gamma,FIXTURE hidden price
-fixture-delta,FixtureBrand,Delta 70 (FIXTURE),whole-house,70,80F,70,55,DOE 73F,2.35,2200,false,true,true,5,56,,,,,,https://example.com/delta,FIXTURE no price dealer only
+model_id,brand,model,form_factor,marketing_pints,marketing_condition,aham_pints,doe_pints,doe_condition,ief_l_per_kwh,coverage_sqft,pump,ductable,energy_star,warranty_years,weight_lb,spec_url,notes
+fixture-alpha,FixtureBrand,Alpha 50 (FIXTURE),portable,120,MAX 95F/90%RH,55,49.5,DOE 65F,2.01,4500,true,false,true,2,40,https://example.com/alpha,FIXTURE
+fixture-beta,FixtureBrand,Beta 55 (FIXTURE),crawlspace,120,saturation,55,,,2.3,1300,true,false,,6,42,https://example.com/beta,FIXTURE stale
+fixture-gamma,FixtureBrand,Gamma 90 (FIXTURE),crawlspace,198,saturation,90,70,DOE 73F,2.2,2600,false,true,,6,70,https://example.com/gamma,FIXTURE hidden price
+fixture-delta,FixtureBrand,Delta 70 (FIXTURE),whole-house,70,80F,70,55,DOE 73F,2.35,2200,false,true,true,5,56,FIXTURE no price dealer only,

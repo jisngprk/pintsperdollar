@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """PintsPerDollar static site builder (Python standard library only).
 
-Reads data/products.csv (schema: data/README.md) and writes static HTML to site/.
+Reads data/products.csv (specs) + data/prices.csv (one row per
+model x region offer; schema: data/README.md) and writes static HTML to site/.
 Usage:
     python3 build.py
     python3 build.py --csv data/fixture.csv --now 2026-12-18T15:00:00Z --out /tmp/fixture-site
@@ -13,6 +14,26 @@ BASE_URL = "https://pintsperdollar.com"
 INDEXNOW_KEY = "7c4a91e2b6d84f0aa13c5e9d27b48f60"
 STALE_AFTER = timedelta(hours=72)
 HIDE_AFTER = timedelta(days=7)
+
+# Regional offers (phase 0 of the regional link split, 2026-12-19):
+# prices.csv holds one row per model x region. Only "us" is published
+# today; other regions exist in the schema so approvals can add rows
+# without touching US prices/links. Region sections (/uk/, /de/, ...)
+# are built only once a region meets the publication bar (see
+# regional-link-design-20261219.md). US keeps the root URLs.
+DEFAULT_REGION = "us"
+REGIONS = {
+    "us": {"lang": "en", "hreflang": "en-US", "currency": "USD", "symbol": "$"},
+    "uk": {"lang": "en-GB", "hreflang": "en-GB", "currency": "GBP", "symbol": "£"},
+    "de": {"lang": "de", "hreflang": "de-DE", "currency": "EUR", "symbol": "€"},
+    "fr": {"lang": "fr", "hreflang": "fr-FR", "currency": "EUR", "symbol": "€"},
+    "nl": {"lang": "nl", "hreflang": "nl-NL", "currency": "EUR", "symbol": "€"},
+    "es": {"lang": "es", "hreflang": "es-ES", "currency": "EUR", "symbol": "€"},
+    "it": {"lang": "it", "hreflang": "it-IT", "currency": "EUR", "symbol": "€"},
+    "ca": {"lang": "en-CA", "hreflang": "en-CA", "currency": "CAD", "symbol": "$"},
+    "au": {"lang": "en-AU", "hreflang": "en-AU", "currency": "AUD", "symbol": "$"},
+}
+PUBLISHED_REGIONS = ["us"]
 
 USE_CASES = [
  dict(slug="crawl-space", name="Crawl Space", title="Crawl Space Dehumidifiers Ranked by $ per Pint",
@@ -79,8 +100,32 @@ def pt(v):
         return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
     except ValueError: return None
 
-class P:
+class Offer:
+    """One region's store offer for a model (a prices.csv row).
+
+    Freshness (72h stale badge / 7d hidden) is computed per offer, so a
+    stale price in one region never affects another region's page.
+    The hidden/stale/show_price semantics are exactly the pre-split
+    product-level ones.
+    """
     def __init__(self,row,now):
+        g=lambda k:(row.get(k) or "").strip()
+        self.model_id=g("model_id")
+        self.region=(g("region") or DEFAULT_REGION).lower()
+        self.currency=g("currency").upper()
+        self.price=pf(g("price")); self.price_source=g("price_source"); self.price_url=g("price_url")
+        self.checked=pt(g("price_checked_at")); self.in_stock=pb(g("in_stock"))
+        self.affiliate=g("affiliate_url"); self.awin_mid=g("awin_mid")
+        self.local_model_name=g("local_model_name"); self.spec_note=g("spec_note")
+        self.price_age=(now-self.checked) if (self.price and self.checked) else None
+        self.price_hidden=bool(self.price and (not self.checked or self.price_age>HIDE_AFTER))
+        self.price_stale=bool(self.price and self.checked and STALE_AFTER<self.price_age<=HIDE_AFTER)
+        self.show_price=self.price if (self.price and not self.price_hidden) else None
+    @property
+    def store_url(self): return self.affiliate or self.price_url
+
+class P:
+    def __init__(self,row,now,offers=None):
         g=lambda k:(row.get(k) or "").strip()
         self.id=g("model_id"); self.slug=self.id; self.brand=g("brand"); self.model=g("model")
         self.name=f"{self.brand} {self.model}".strip(); self.form=g("form_factor")
@@ -89,14 +134,31 @@ class P:
         self.ief=pf(g("ief_l_per_kwh")); self.cov=pf(g("coverage_sqft"))
         self.pump=pb(g("pump")); self.duct=pb(g("ductable")); self.es=pb(g("energy_star"))
         self.warr=pf(g("warranty_years")); self.weight=pf(g("weight_lb"))
-        self.price=pf(g("price_usd")); self.price_source=g("price_source"); self.price_url=g("price_url")
-        self.checked=pt(g("price_checked_at")); self.in_stock=pb(g("in_stock"))
-        self.affiliate=g("affiliate_url"); self.spec_url=g("spec_url"); self.notes=g("notes")
+        self.spec_url=g("spec_url"); self.notes=g("notes")
         self.now=now
-        self.price_age=(now-self.checked) if (self.price and self.checked) else None
-        self.price_hidden=bool(self.price and (not self.checked or self.price_age>HIDE_AFTER))
-        self.price_stale=bool(self.price and self.checked and STALE_AFTER<self.price_age<=HIDE_AFTER)
-        self.show_price=self.price if (self.price and not self.price_hidden) else None
+        # Regional offers from prices.csv. The published (US) offer is
+        # exposed through the legacy price attributes below; ranking,
+        # tables and schema read those, so US output is unchanged.
+        self.offers=dict(offers or {})
+        if DEFAULT_REGION not in self.offers and row.get("price_usd"):
+            # Backward compat: pre-migration rows carried the US price
+            # inline in products.csv.
+            self.offers[DEFAULT_REGION]=Offer({
+                "model_id":self.id,"region":DEFAULT_REGION,"currency":"USD",
+                "price":row.get("price_usd"),"price_source":row.get("price_source"),
+                "price_url":row.get("price_url"),"price_checked_at":row.get("price_checked_at"),
+                "in_stock":row.get("in_stock"),"affiliate_url":row.get("affiliate_url")},now)
+        offer=self.offers.get(DEFAULT_REGION)
+        self.price=offer.price if offer else None
+        self.price_source=offer.price_source if offer else ""
+        self.price_url=offer.price_url if offer else ""
+        self.checked=offer.checked if offer else None
+        self.in_stock=offer.in_stock if offer else None
+        self.affiliate=offer.affiliate if offer else ""
+        self.price_age=offer.price_age if offer else None
+        self.price_hidden=offer.price_hidden if offer else False
+        self.price_stale=offer.price_stale if offer else False
+        self.show_price=offer.show_price if offer else None
     @property
     def per_doe(self): return self.show_price/self.doe if (self.show_price and self.doe) else None
     @property
@@ -107,15 +169,51 @@ class P:
         return (self.mkt/base) if (self.mkt and base) else None
     @property
     def store_url(self): return self.affiliate or self.price_url or self.spec_url
+    def offer_for(self,region): return self.offers.get(region)
     def capacity_class(self): return self.doe or self.aham or 0
 
-def load(path,now):
+def default_prices_path(csv_path):
+    base=os.path.basename(csv_path).lower()
+    name="fixture-prices.csv" if "fixture" in base else "prices.csv"
+    return os.path.join(os.path.dirname(csv_path),name)
+
+def load_prices(prices_path,now):
+    """Return ({model_id: {region: Offer}}, warnings) from prices.csv."""
+    offers,warnings={},[]
+    if not prices_path or not os.path.exists(prices_path):
+        return offers,[f"prices CSV not found: {prices_path} (building without prices)"]
+    with open(prices_path,newline="",encoding="utf-8") as f:
+        lines=[l for l in f if not l.startswith("#")]
+    for i,row in enumerate(csv.DictReader(lines),start=2):
+        if not row or not any((v or "").strip() for v in row.values()): continue
+        offer=Offer(row,now)
+        if not offer.model_id:
+            warnings.append(f"prices row {i}: missing model_id, skipped"); continue
+        if offer.region not in REGIONS:
+            warnings.append(f"prices row {i}: unknown region {offer.region!r} ({offer.model_id})")
+        elif offer.currency and offer.currency!=REGIONS[offer.region]["currency"]:
+            warnings.append(f"prices row {i}: currency {offer.currency} does not match region {offer.region} ({offer.model_id})")
+        if offer.affiliate and not offer.awin_mid:
+            warnings.append(f"prices row {i}: affiliate_url without awin_mid ({offer.model_id}/{offer.region})")
+        by_region=offers.setdefault(offer.model_id,{})
+        if offer.region in by_region:
+            warnings.append(f"prices row {i}: duplicate offer {offer.model_id}/{offer.region}, skipped"); continue
+        by_region[offer.region]=offer
+    return offers,warnings
+
+def load_products(path,now,prices_path=None):
+    if prices_path is None: prices_path=default_prices_path(path)
+    offers_by_model,warnings=load_prices(prices_path,now)
     with open(path,newline="",encoding="utf-8") as f:
         lines=[l for l in f if not l.startswith("#")]
     rows=list(csv.DictReader(lines))
-    ps=[P(r,now) for r in rows if (r.get("model_id") or "").strip()]
+    ps=[P(r,now,offers_by_model.get((r.get("model_id") or "").strip()))
+        for r in rows if (r.get("model_id") or "").strip()]
     ids=[p.id for p in ps]
     if len(ids)!=len(set(ids)): raise SystemExit("duplicate model_id in CSV")
+    for model_id in sorted(set(offers_by_model)-set(ids)):
+        warnings.append(f"prices: model_id {model_id!r} not in products.csv")
+    for w in warnings: print(f"warning: {w}",file=sys.stderr)
     return ps
 
 def money(v): return f"${v:,.2f}" if v is not None and v%1 else (f"${v:,.0f}" if v is not None else "—")
@@ -632,12 +730,13 @@ def write_page(out,path,content):
 def main(argv=None):
     ap=argparse.ArgumentParser()
     ap.add_argument("--csv",default=os.path.join(os.path.dirname(os.path.abspath(__file__)),"data","products.csv"))
+    ap.add_argument("--prices",default=None,help="prices CSV (default: prices.csv next to --csv, fixture-prices.csv for fixture builds)")
     ap.add_argument("--out",default=os.path.join(os.path.dirname(os.path.abspath(__file__)),"site"))
     ap.add_argument("--now",default=None)
     args=ap.parse_args(argv)
     now=pt(args.now) if args.now else datetime.now(timezone.utc)
     fixture="fixture" in os.path.basename(args.csv)
-    products=load(args.csv,now)
+    products=load_products(args.csv,now,args.prices)
     if not products: raise SystemExit("no products")
     pages=[]
     def emit(path,content):
