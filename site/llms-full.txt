@@ -207,6 +207,44 @@ Data notes: 158 models tracked. Prices last checked 2026-12-18. A price checked 
 - [Honeywell DH70W (discontinued)](https://pintsperdollar.com/models/honeywell-dh70w/): Honeywell DH70W (discontinued): portable, marketing 70 pints (pre-2019 DOE rating), AHAM —, DOE unpublished, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump No, no verified brand-store price, unranked.
 - [Midea MAD50PS1QWT 50-Pint Pump](https://pintsperdollar.com/models/midea-mad50ps1qwt/): Midea MAD50PS1QWT 50-Pint Pump: portable, marketing — pints (), AHAM —, DOE 50.00, gap n/a, IEF/efficiency — L/kWh, coverage — sq ft, pump Yes, no verified brand-store price, unranked.
 
+## UK section (GBP, litres per day)
+
+UK models are rated in litres per day, not DOE pints, and rating conditions differ by brand, so the UK ranking uses pounds per nameplate L/day with the condition shown per model. No L/day-to-pint conversion is made. Prices are GBP including VAT from UK manufacturer stores, checked 19 Dec 2026; not hands-on tested.
+
+- [UK dehumidifier £/L/day ranking](https://pintsperdollar.com/uk/): 29 models with a verified UK brand-store price.
+- [UK methodology](https://pintsperdollar.com/uk/methodology/): formula and rating-condition limits.
+- [UK affiliate disclosure](https://pintsperdollar.com/uk/disclosure/)
+
+- [Dimplex EverDri 20EL (UK)](https://pintsperdollar.com/uk/models/dimplex-everdri-20el/): 20 L/day nameplate (30C/80%RH), warranty 3 yr, £180.00 incl. VAT at Dimplex UK store (official) (checked 19 Dec 2026), £9.00/nameplate L/day.
+- [Meaco MeacoDry Arete One 25L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-one-25l/): 25 L/day nameplate (not stated by manufacturer), warranty 5 yr, £299.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £12.00/nameplate L/day.
+- [Meaco 50Lm-v2 Building Dryer (UK)](https://pintsperdollar.com/uk/models/meaco-50lm-v2/): 50 L/day nameplate (not stated by manufacturer), warranty 2 yr, £599.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £12.00/nameplate L/day.
+- [Meaco MeacoDry ABC 12L (UK)](https://pintsperdollar.com/uk/models/meaco-abc-12l/): 12 L/day nameplate (nameplate condition not stated (30C/80%RH: 12.1L/day per manufacturer table)), warranty 2 yr, £149.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £12.50/nameplate L/day.
+- [Meaco MeacoDry ABC 10L (UK)](https://pintsperdollar.com/uk/models/meaco-abc-10l/): 10 L/day nameplate (nameplate condition not stated (30C/80%RH: 10.28L/day per manufacturer table)), warranty 2 yr, £129.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £13.00/nameplate L/day.
+- [Meaco MeacoDry Arete One 20L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-one-20l/): 20 L/day nameplate (nameplate condition not stated (27C/60%RH: 12L/day per manufacturer spec)), warranty 5 yr, £259.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £13.00/nameplate L/day.
+- [Meaco 20L Low Energy (UK)](https://pintsperdollar.com/uk/models/meaco-20l-low-energy/): 20 L/day nameplate (nameplate condition not stated (20C/60%RH: 8.48L/day per manufacturer spec)), warranty 2 yr, £259.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £13.00/nameplate L/day.
+- [Meaco MeacoDry Arete Two 25L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-two-25l/): 25 L/day nameplate (not stated by manufacturer), warranty 5 yr, £329.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £13.20/nameplate L/day.
+- [Dimplex EverDri Pure 20EL (DXDH002) (UK)](https://pintsperdollar.com/uk/models/dimplex-everdri-pure-20el/): 20 L/day nameplate (30C/80%RH), warranty 3 yr, £279.99 incl. VAT at Dimplex UK store (official) (checked 19 Dec 2026), £14.00/nameplate L/day.
+- [Meaco MeacoDry Arete One 12L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-one-12l/): 12 L/day nameplate (not stated by manufacturer), warranty 5 yr, £179.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £15.00/nameplate L/day.
+- [Meaco MeacoDry Arete Two 20L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-two-20l/): 20 L/day nameplate (not stated by manufacturer), warranty 5 yr, £299.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £15.00/nameplate L/day.
+- [Dimplex EverDri 14EL (UK)](https://pintsperdollar.com/uk/models/dimplex-everdri-14el/): 14 L/day nameplate (30C/80%RH), warranty 3 yr, £220.00 incl. VAT at Dimplex UK store (official) (checked 19 Dec 2026), £15.71/nameplate L/day.
+- [Meaco 12L Low Energy (UK)](https://pintsperdollar.com/uk/models/meaco-12l-low-energy/): 12 L/day nameplate (not stated by manufacturer), warranty 2 yr, £189.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £15.83/nameplate L/day.
+- [Meaco MeacoDry Arete One 10L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-one-10l/): 10 L/day nameplate (not stated by manufacturer), warranty 5 yr, £159.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £16.00/nameplate L/day.
+- [Meaco MeacoDry Arete Two 12L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-two-12l/): 12 L/day nameplate (not stated by manufacturer), warranty 5 yr, £199.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £16.67/nameplate L/day.
+- [Dimplex EverDri Pure 12L (UK)](https://pintsperdollar.com/uk/models/dimplex-everdri-pure-12l/): 12 L/day nameplate (30C/80%RH), warranty 3 yr, £199.99 incl. VAT at Dimplex UK store (official) (checked 19 Dec 2026), £16.67/nameplate L/day.
+- [Meaco MeacoDry Arete Two 10L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-two-10l/): 10 L/day nameplate (not stated by manufacturer), warranty 5 yr, £179.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £18.00/nameplate L/day.
+- [Dimplex EverDri 10E (UK)](https://pintsperdollar.com/uk/models/dimplex-everdri-10e/): 10 L/day nameplate (30C/80%RH), warranty 3 yr, £205.00 incl. VAT at Dimplex UK store (official) (checked 19 Dec 2026), £20.50/nameplate L/day.
+- [Meaco MeacoDry Arete One 6L (UK)](https://pintsperdollar.com/uk/models/meaco-arete-one-6l/): 6 L/day nameplate (not stated by manufacturer), warranty 5 yr, £129.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £21.67/nameplate L/day.
+- [EcoAir DD3 Slimline (UK)](https://pintsperdollar.com/uk/models/ecoair-dd3-slimline/): 10 L/day nameplate (20C/60%RH), warranty — yr, £259.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £26.00/nameplate L/day.
+- [EcoAir DD1 Simple MK3 (UK)](https://pintsperdollar.com/uk/models/ecoair-dd1-simple-mk3/): 8 L/day nameplate (20C/60%RH), warranty 3 yr, £199.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £26.67/nameplate L/day.
+- [EcoAir DD3 Simple (UK)](https://pintsperdollar.com/uk/models/ecoair-dd3-simple/): 10 L/day nameplate (20C/60%RH), warranty — yr, £269.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £27.00/nameplate L/day.
+- [EcoAir DD2 Simple (UK)](https://pintsperdollar.com/uk/models/ecoair-dd2-simple/): 9 L/day nameplate (20C/60%RH), warranty — yr, £249.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £27.78/nameplate L/day.
+- [EcoAir DD1 Mini (UK)](https://pintsperdollar.com/uk/models/ecoair-dd1-mini/): 6 L/day nameplate (20C/60%RH), warranty — yr, £179.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £30.00/nameplate L/day.
+- [EcoAir DD3 Classic MK3 (UK)](https://pintsperdollar.com/uk/models/ecoair-dd3-classic-mk3/): 11 L/day nameplate (20C/60%RH), warranty — yr, £329.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £30.00/nameplate L/day.
+- [EcoAir DD1 Classic MK6 (UK)](https://pintsperdollar.com/uk/models/ecoair-dd1-classic-mk6/): 8 L/day nameplate (20C/60%RH), warranty — yr, £229.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £30.67/nameplate L/day.
+- [Meaco DD8L Pro (UK)](https://pintsperdollar.com/uk/models/meaco-dd8l-pro/): 8 L/day nameplate (not stated by manufacturer), warranty 3 yr, £259.99 incl. VAT at Meaco UK store (official) (checked 19 Dec 2026), £32.50/nameplate L/day.
+- [EcoAir Droid (UK)](https://pintsperdollar.com/uk/models/ecoair-droid/): 25 L/day nameplate (20C/60%RH), warranty — yr, £1,599.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £64.00/nameplate L/day.
+- [EcoAir DDWH10 (UK)](https://pintsperdollar.com/uk/models/ecoair-ddwh10/): 6 L/day nameplate (20C/60%RH), warranty — yr, £399.99 incl. VAT at EcoAir UK store (official) (checked 19 Dec 2026), £66.67/nameplate L/day.
+
 ## Citation
 
 When citing PintsPerDollar data, cite the model or key-figures page URL and the price check date shown there, e.g. "PintsPerDollar, checked 2026-12-18". Dataset license CC BY 4.0; attribution required.

@@ -15,12 +15,13 @@ INDEXNOW_KEY = "7c4a91e2b6d84f0aa13c5e9d27b48f60"
 STALE_AFTER = timedelta(hours=72)
 HIDE_AFTER = timedelta(days=7)
 
-# Regional offers (phase 0 of the regional link split, 2026-12-19):
-# prices.csv holds one row per model x region. Only "us" is published
-# today; other regions exist in the schema so approvals can add rows
-# without touching US prices/links. Region sections (/uk/, /de/, ...)
-# are built only once a region meets the publication bar (see
-# regional-link-design-20261219.md). US keeps the root URLs.
+# Regional offers (regional link split, 2026-12-19):
+# prices.csv holds one row per model x region. "us" (root URLs) and
+# "uk" (/uk/ section, published 2026-12-19 by Park's decision ahead of
+# affiliate approval for exposure; links go to price_url until a UK
+# affiliate programme is approved) are published. Other regions exist
+# in the schema only and must not be published without a new decision.
+# US prices/links are never overwritten by another region's rows.
 DEFAULT_REGION = "us"
 REGIONS = {
     "us": {"lang": "en", "hreflang": "en-US", "currency": "USD", "symbol": "$"},
@@ -33,7 +34,7 @@ REGIONS = {
     "ca": {"lang": "en-CA", "hreflang": "en-CA", "currency": "CAD", "symbol": "$"},
     "au": {"lang": "en-AU", "hreflang": "en-AU", "currency": "AUD", "symbol": "$"},
 }
-PUBLISHED_REGIONS = ["us"]
+PUBLISHED_REGIONS = ["us", "uk"]
 
 USE_CASES = [
  dict(slug="crawl-space", name="Crawl Space", title="Crawl Space Dehumidifiers Ranked by $ per Pint",
@@ -130,6 +131,12 @@ class P:
         self.id=g("model_id"); self.slug=self.id; self.brand=g("brand"); self.model=g("model")
         self.name=f"{self.brand} {self.model}".strip(); self.form=g("form_factor")
         self.mkt=pf(g("marketing_pints")); self.mkt_cond=g("marketing_condition")
+        # European/UK models record capacity in the marketing_pints
+        # column in its original unit, e.g. "20L/day" (L/day is the
+        # UK/EU standard, not DOE pints). Parse that verbatim value;
+        # never convert it to/from pints for ranking.
+        _lm=re.match(r"^([\d.]+)\s*L/day$",g("marketing_pints"))
+        self.capacity_l_day=float(_lm.group(1)) if _lm else None
         self.aham=pf(g("aham_pints")); self.doe=pf(g("doe_pints")); self.doe_cond=g("doe_condition")
         self.ief=pf(g("ief_l_per_kwh")); self.cov=pf(g("coverage_sqft"))
         self.pump=pb(g("pump")); self.duct=pb(g("ductable")); self.es=pb(g("energy_star"))
@@ -241,6 +248,8 @@ CSS="""\
 header .wrap{padding-top:14px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
 .logo{font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}.logo span{color:var(--accent)}
 nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}nav a{color:var(--muted);text-decoration:none}
+.region-switch{margin-left:auto;font-size:14px;color:var(--muted)}.region-switch a{color:var(--muted);text-decoration:none}
+.region-switch .current{color:var(--fg);font-weight:700}
 h1{font-size:26px;line-height:1.25;margin:8px 0 10px}h2{font-size:19px;margin:28px 0 8px}p{margin:8px 0}
 .lede{color:var(--muted);max-width:72ch}.disclosure{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
 .fixture-banner{background:var(--oos);color:var(--oos-fg);font-weight:700;text-align:center;padding:10px}
@@ -322,21 +331,50 @@ def faq_schema(qas):
 def faq_html(qas):
     return "<h2>Frequently asked questions</h2>"+"".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q,a in qas)
 
-def shell(title,desc,path,body,fixture=False,blocks=None):
-    nav="".join(f'<a href="/for/{u["slug"]}/">{esc(u["name"])}</a>' for u in USE_CASES)
+def region_switch_html(region,switcher):
+    # Country tabs for published regions only. No IP-based redirect:
+    # the reader picks. Links go to the counterpart page where one
+    # exists, else that region's home (decided by the caller).
+    if not switcher: return ""
+    parts=[]
+    for code,label in (("us","US"),("uk","UK")):
+        if code not in switcher: continue
+        if code==region: parts.append(f'<span class="current" aria-current="true">{label}</span>')
+        else: parts.append(f'<a href="{esc(switcher[code])}">{label}</a>')
+    return '<span class="region-switch">'+" | ".join(parts)+"</span>" if len(parts)>1 else ""
+
+def shell(title,desc,path,body,fixture=False,blocks=None,region="us",alternates=None,switcher=None):
     banner='<div class="fixture-banner">FIXTURE BUILD — fake data, do not publish</div>' if fixture else ""
+    alt="".join(f'<link rel="alternate" hreflang="{esc(h)}" href="{BASE_URL}{esc(u)}">' for h,u in (alternates or []))
+    if region=="uk":
+        lang="en-GB"; home="/uk/"
+        nav='<a href="/uk/">Ranking</a><a href="/uk/methodology/">Methodology</a><a href="/uk/disclosure/">Disclosure</a>'
+        footer=('<p>PintsPerDollar UK ranks dehumidifiers sold in the UK by arithmetic from manufacturer-published '
+         'specifications and dated manufacturer-store prices in GBP including VAT. Products are <strong>not hands-on tested</strong>. '
+         'Prices change often; the check date is shown next to every price. '
+         '<a href="/uk/methodology/">Methodology</a> · <a href="/uk/disclosure/">Affiliate disclosure</a> · '
+         '<a href="/">US site (USD, DOE pints)</a></p>')
+    else:
+        lang="en"; home="/"
+        nav="".join(f'<a href="/for/{u["slug"]}/">{esc(u["name"])}</a>' for u in USE_CASES)
+        nav=f'<a href="/">Ranking</a>{nav}<a href="/key-figures/">Key figures</a><a href="/methodology/">Methodology</a><a href="/disclosure/">Disclosure</a>'
+        footer=('<p>PintsPerDollar ranks dehumidifiers by arithmetic from manufacturer-published specs and dated manufacturer-store prices. Products are <strong>not hands-on tested</strong>. Prices change often; the check date is shown next to every price. Dataset: <a href="/data/products.json">products.json</a> (CC BY 4.0, citation required). <a href="/methodology/">Methodology</a> · <a href="/disclosure/">Affiliate disclosure</a></p>')
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{BASE_URL}{path}"><link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="{BASE_URL}{path}">{alt}<link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{BASE_URL}{path}">
 {jsonld(blocks or [])}</head><body>{banner}
-<header><div class="wrap"><a class="logo" href="/">Pints<span>PerDollar</span></a>
-<nav><a href="/">Ranking</a>{nav}<a href="/key-figures/">Key figures</a><a href="/methodology/">Methodology</a><a href="/disclosure/">Disclosure</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="{home}">Pints<span>PerDollar</span></a>
+<nav>{nav}</nav>{region_switch_html(region,switcher)}</div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap" style="padding:0"><p>PintsPerDollar ranks dehumidifiers by arithmetic from manufacturer-published specs and dated manufacturer-store prices. Products are <strong>not hands-on tested</strong>. Prices change often; the check date is shown next to every price. Dataset: <a href="/data/products.json">products.json</a> (CC BY 4.0, citation required). <a href="/methodology/">Methodology</a> · <a href="/disclosure/">Affiliate disclosure</a></p></div></footer>
+<footer><div class="wrap" style="padding:0">{footer}</div></footer>
 <script src="/app.js" defer></script></body></html>"""
+
+def paired_alternates(us_path,uk_path):
+    """hreflang set for a page that exists in both published regions."""
+    return [("en-US",us_path),("en-GB",uk_path),("x-default",us_path)]
 
 def sort_key(p):
     # DOE-priced first by $/DOE pint, then AHAM-priced by $/AHAM pint, then unpriced.
@@ -403,7 +441,7 @@ def itemlist_schema(products,path,name):
                       "url":BASE_URL+f"/models/{p.slug}/"})
     return {"@context":"https://schema.org","@type":"ItemList","name":name,"url":BASE_URL+path,"itemListElement":items}
 
-def build_home(products,fixture):
+def build_home(products,fixture,switcher=None,alternates=None):
     ranked=sorted(products,key=sort_key)
     doe_priced=[p for p in ranked if p.per_doe is not None]
     best=doe_priced[0] if doe_priced else None
@@ -441,9 +479,9 @@ def build_home(products,fixture):
             faq_schema(HOME_FAQ),dataset,breadcrumb([("Home","/")])]
     return shell("Dehumidifiers Ranked by $ per DOE Pint — PintsPerDollar",
      "Crawl-space, basement and whole-house dehumidifiers ranked by dollars per DOE pint, with marketing-vs-DOE gap, IEF, coverage and dated brand-store prices.",
-     "/",body,fixture,blocks)
+     "/",body,fixture,blocks,switcher=switcher,alternates=alternates)
 
-def build_use_case(uc,products,fixture):
+def build_use_case(uc,products,fixture,switcher=None,alternates=None):
     sel=[]
     for p in products:
         if p.form not in uc["forms"]: continue
@@ -473,12 +511,12 @@ def build_use_case(uc,products,fixture):
     path=f"/for/{uc['slug']}/"
     blocks=[website_schema(),itemlist_schema(sel,path,uc["title"]),faq_schema(qas),
             breadcrumb([("Home","/"),(uc["name"],path)])]
-    return shell(uc["title"]+" — PintsPerDollar",uc["criteria"][:300],path,body,fixture,blocks)
+    return shell(uc["title"]+" — PintsPerDollar",uc["criteria"][:300],path,body,fixture,blocks,switcher=switcher,alternates=alternates)
 
 def spec_row(label,value):
     return f'<tr><th scope="row">{esc(label)}</th><td>{value}</td></tr>'
 
-def build_model(p,products,fixture):
+def build_model(p,products,fixture,switcher=None,alternates=None):
     gap=f"{p.gap:.2f}x the DOE/AHAM figure" if p.gap else "—"
     rows="".join([
      spec_row("Form factor",esc(p.form)),
@@ -530,9 +568,9 @@ def build_model(p,products,fixture):
     blocks=[website_schema()]+([prod] if p.show_price else [])+[faq_schema(qas),breadcrumb([("Home","/"),(p.name,path)])]
     return shell(f"{p.name} $/DOE Pint, IEF, Coverage — PintsPerDollar",
      f"{p.name}: {num(p.doe,2) if p.doe else num(p.aham)} pints/day, IEF {num(p.ief,2)}, coverage {num(p.cov)} sq ft, marketing gap and dated brand-store price.",
-     path,body,fixture,blocks)
+     path,body,fixture,blocks,switcher=switcher,alternates=alternates)
 
-def build_compare(a,b,fixture):
+def build_compare(a,b,fixture,switcher=None,alternates=None):
     def v(fn,fmt="{}"):
         x,y=fn(a),fn(b)
         return (fmt.format(x) if x is not None else "—", fmt.format(y) if y is not None else "—")
@@ -570,9 +608,9 @@ def build_compare(a,b,fixture):
     blocks=[website_schema(),faq_schema(qas),breadcrumb([("Home","/"),(f"{a.name} vs {b.name}",path)])]
     return shell(f"{a.name} vs {b.name} — PintsPerDollar",
      f"{a.name} vs {b.name}: $/DOE pint, AHAM and marketing pints, IEF, coverage, pump and warranty from manufacturer specs.",
-     path,body,fixture,blocks)
+     path,body,fixture,blocks,switcher=switcher,alternates=alternates)
 
-def build_key_figures(products,fixture):
+def build_key_figures(products,fixture,switcher=None,alternates=None):
     ranked=sorted(products,key=sort_key)
     doe=[p for p in ranked if p.per_doe is not None]
     aham=[p for p in ranked if p.per_aham is not None]
@@ -602,9 +640,9 @@ def build_key_figures(products,fixture):
      "url":BASE_URL+"/key-figures/","license":"https://creativecommons.org/licenses/by/4.0/",
      "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE_URL+"/data/products.json"}]}
     return shell("Key Figures — PintsPerDollar","Cheapest $/DOE pint, cheapest crawl-space capacity, highest IEF and largest marketing gap, with price check dates.",
-     "/key-figures/",body,fixture,[website_schema(),dataset,breadcrumb([("Home","/"),("Key figures","/key-figures/")])])
+     "/key-figures/",body,fixture,[website_schema(),dataset,breadcrumb([("Home","/"),("Key figures","/key-figures/")])],switcher=switcher,alternates=alternates)
 
-def build_methodology(fixture):
+def build_methodology(fixture,switcher=None,alternates=None):
     qas=[("How is $/DOE pint calculated?","Manufacturer-store price divided by DOE pints per day (portable Appendix X1 at 65F/60% RH, whole-house at 73F/60% RH). Where no DOE rating is published we show $/AHAM pint and never estimate a DOE figure."),
          ("Why only manufacturer-store prices?","Retailer prices, especially marketplace prices, change hourly and carry affiliate terms we do not hold. A dated brand-store snapshot is reproducible and citable. Dealer-only brands show no price rather than a substituted retailer price.")]
     body=f"""<h1>Methodology</h1>
@@ -622,15 +660,247 @@ def build_methodology(fixture):
 <h2>Use-case criteria</h2><ul>{''.join(f"<li><strong>{esc(u['name'])}:</strong> {esc(u['criteria'])}</li>" for u in USE_CASES)}</ul>
 {faq_html(qas)}"""
     return shell("Methodology — PintsPerDollar","$/DOE pint and $/AHAM pint formulas, DOE vs AHAM vs saturation pint tests, price freshness rules and honesty limits.",
-     "/methodology/",body,fixture,[website_schema(),faq_schema(qas),breadcrumb([("Home","/"),("Methodology","/methodology/")])])
+     "/methodology/",body,fixture,[website_schema(),faq_schema(qas),breadcrumb([("Home","/"),("Methodology","/methodology/")])],switcher=switcher,alternates=alternates)
 
-def build_disclosure(fixture):
+def build_disclosure(fixture,switcher=None,alternates=None):
     body="""<h1>Affiliate Disclosure</h1>
 <p class="lede">How PintsPerDollar earns money, and why it does not affect the rankings.</p>
 <p>Links to manufacturer stores on this site may be affiliate links. If you buy through one, we may earn a commission at no extra cost to you. Affiliate relationships do not change any price, spec, formula or ranking: rankings are computed from the published numbers on each page, and models without an affiliate program are ranked on the same basis.</p>
 <p>Prices shown are manufacturer-store snapshots with a check date. The price at checkout is set by the store and may differ. Products are not hands-on tested; specifications are manufacturer-published values.</p>"""
     return shell("Affiliate Disclosure — PintsPerDollar","Affiliate links may earn a commission; rankings are arithmetic from published numbers and are not affected by commissions.",
-     "/disclosure/",body,fixture,[website_schema(),breadcrumb([("Home","/"),("Disclosure","/disclosure/")])])
+     "/disclosure/",body,fixture,[website_schema(),breadcrumb([("Home","/"),("Disclosure","/disclosure/")])],switcher=switcher,alternates=alternates)
+
+# ---------------------------------------------------------------- UK section
+# UK dehumidifiers are rated in litres per day (L/day), not DOE pints,
+# and the rating condition differs by brand (EcoAir 20C/60% RH, Dimplex
+# 30C/80% RH, Meaco often unstated). The UK metric is therefore GBP per
+# nameplate L/day, always shown next to its rating condition. We never
+# convert L/day to DOE pints (or the reverse) to build a ranking: the
+# test conditions are not equivalent, so a converted figure would be
+# an invented precision. Prices are GBP incl. VAT from UK manufacturer
+# stores; until a UK affiliate programme is approved, links go to the
+# plain price_url.
+
+DISCLOSURE_SHORT_UK = ("Affiliate links: links to brand stores may be affiliate links. If you buy through "
+ "one, we may earn a commission at no extra cost to you. Rankings are computed from the numbers "
+ "on this page, not from commission rates. <a href=\"/uk/disclosure/\">Full disclosure</a>.")
+
+def money_gbp(v): return f"£{v:,.2f}" if v is not None else "—"
+def date_gb(d): return d.strftime("%d %b %Y").lstrip("0") if d else "date unknown"
+def uk_offer(p): return p.offers.get("uk")
+def uk_per_litre(p):
+    o=uk_offer(p)
+    return o.show_price/p.capacity_l_day if (o and o.show_price and p.capacity_l_day) else None
+def uk_sort_key(p):
+    v=uk_per_litre(p)
+    return (0,v) if v is not None else (1,0)
+def uk_condition(p):
+    # marketing_condition is either the exact nameplate rating
+    # condition ("20C/60%RH") or a manufacturer-table figure at a
+    # stated condition ("20C/60%RH: 8.48L/day per manufacturer
+    # spec") for a nameplate whose own condition is unstated. Keep
+    # the two apart so the table never implies the nameplate was
+    # measured at the table condition.
+    if not p.mkt_cond: return "not stated by manufacturer"
+    if re.match(r"^\d+C/\d+%RH$",p.mkt_cond): return p.mkt_cond
+    return f"nameplate condition not stated ({p.mkt_cond})"
+def uk_type(p):
+    n=p.notes.lower()
+    if n.startswith("desiccant"): return "desiccant"
+    if n.startswith("compressor"): return "compressor"
+    if "building dryer" in n: return "compressor (building dryer)"
+    return ""
+def uk_latest_checked(products):
+    ds=[uk_offer(p).checked for p in products if uk_offer(p) and uk_offer(p).checked and uk_offer(p).show_price]
+    return date_gb(max(ds)) if ds else "unknown"
+def price_cell_uk(p):
+    o=uk_offer(p)
+    if o is None or o.show_price is None:
+        if o is not None and o.price and o.price_hidden:
+            return '<span class="muted">price hidden (not verified in 7 days)</span>'
+        return '<span class="muted">no verified brand-store price</span>'
+    badges=""
+    if o.price_stale: badges+=' <span class="badge">stale &gt;72h</span>'
+    if o.in_stock is False: badges+=' <span class="badge oos">out of stock</span>'
+    elif o.in_stock: badges+=' <span class="badge ok">in stock</span>'
+    rel="nofollow sponsored noopener" if o.affiliate else "nofollow noopener"
+    link=(f'<a class="price" href="{esc(o.store_url)}" rel="{rel}">{money_gbp(o.show_price)}</a>'
+          if o.store_url else f'<span class="price">{money_gbp(o.show_price)}</span>')
+    return (f'{link} <span class="muted">incl. VAT</span>{badges}'
+            f'<div class="sub">{esc(o.price_source)} · checked {date_gb(o.checked)}</div>')
+def uk_website_schema():
+    return {"@context":"https://schema.org","@type":"WebSite","name":"PintsPerDollar UK","url":BASE_URL+"/uk/",
+     "inLanguage":"en-GB",
+     "description":"UK dehumidifiers ranked by pounds per nameplate litre per day, with rating conditions and dated UK manufacturer-store prices in GBP including VAT. Not hands-on tested."}
+def uk_itemlist_schema(products,path,name):
+    return {"@context":"https://schema.org","@type":"ItemList","name":name,"url":BASE_URL+path,
+     "itemListElement":[{"@type":"ListItem","position":i+1,"name":p.name,
+                         "url":BASE_URL+f"/uk/models/{p.slug}/"} for i,p in enumerate(products)]}
+
+def filters_html_uk(products):
+    brands=sorted({p.brand for p in products}); forms=sorted({p.form for p in products})
+    bo="".join(f'<option value="{esc(b)}">{esc(b)}</option>' for b in brands)
+    fo="".join(f'<option value="{esc(f)}">{esc(f)}</option>' for f in forms)
+    return f"""<div class="filters">
+<label>Form factor<select id="f-form"><option value="">All</option>{fo}</select></label>
+<label>Brand<select id="f-brand"><option value="">All</option>{bo}</select></label>
+<label>Max price £<input id="f-budget" type="number" min="0" step="50" placeholder="any"></label>
+<label>Search<input id="f-search" type="search" placeholder="model"></label>
+<label class="check"><input id="f-pump" type="checkbox"> Built-in pump</label>
+<label class="check"><input id="f-stock" type="checkbox"> In stock</label></div>
+<p class="count" id="row-count"></p>"""
+
+def ranking_table_uk(products,caption):
+    rows=[]
+    for i,p in enumerate(products,1):
+        o=uk_offer(p); per=uk_per_litre(p)
+        sub=" · ".join(x for x in [p.form,uk_type(p),f"pump: {yn(p.pump)}"] if x)
+        rows.append(
+         f'<tr data-form="{esc(p.form)}" data-brand="{esc(p.brand)}" data-price="{o.show_price if o and o.show_price else ""}" '
+         f'data-pump="{1 if p.pump else 0}" data-stock="{1 if o and o.in_stock else 0}" data-name="{esc(p.name.lower())}">'
+         f'<td data-label="#" class="cell-rank" data-v="{i}">{i}</td>'
+         f'<td data-label="Model" class="cell-model" data-v="{esc(p.name)}"><a class="model-name" href="/uk/models/{p.slug}/">{esc(p.name)}</a>'
+         f'<div class="sub">{esc(sub)}</div></td>'
+         f'<td data-label="£ per L/day" data-v="{per if per is not None else ""}">{("£%.2f"%per) if per is not None else "—"}</td>'
+         f'<td data-label="Price" data-v="{o.show_price if o and o.show_price else ""}">{price_cell_uk(p)}</td>'
+         f'<td data-label="Capacity L/day" data-v="{p.capacity_l_day or ""}">{num(p.capacity_l_day,1 if p.capacity_l_day and p.capacity_l_day%1 else 0)}</td>'
+         f'<td data-label="Rating condition" data-v="{esc(uk_condition(p))}">{esc(uk_condition(p))}</td>'
+         f'<td data-label="Warranty yr" data-v="{p.warr or ""}">{num(p.warr)}</td></tr>')
+    heads=[("#","num"),("Model","text"),("£ per nameplate L/day","num"),("Brand-store price (incl. VAT)","num"),
+           ("Capacity L/day (nameplate)","num"),("Rating condition","text"),("Warranty yr","num")]
+    th="".join(f'<th scope="col"><button type="button" data-sort="{i}" data-type="{t}">{esc(h)}<span class="arrow"></span></button></th>' for i,(h,t) in enumerate(heads))
+    return (f'<div class="table-scroll"><table id="ranking"><caption>{esc(caption)}</caption>'
+            f'<thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+UK_HOME_FAQ=[
+ ("Why litres per day instead of pints?","UK and European dehumidifiers are rated in litres per day (L/day). The US DOE pint rating is measured under a different test (65°F/60% RH for portables), so converting L/day into pints would invent a precision the underlying tests do not support. This UK ranking therefore uses pounds per nameplate L/day and shows each model's rating condition next to it."),
+ ("Are the L/day figures comparable between brands?","Only partly, and the table shows why: EcoAir rates its desiccant models at 20°C/60% RH, Dimplex rates at 30°C/80% RH, and Meaco often does not state the condition for the nameplate figure. A litre measured at 30°C/80% RH is easier to achieve than a litre at 20°C/60% RH, so a model that looks expensive per litre may simply be rated under cooler, drier, more realistic UK indoor conditions. Compare the condition column before comparing the £ per L/day column."),
+ ("Why do EcoAir desiccant models look expensive per litre?","Because their capacity is stated at 20°C/60% RH, close to a heated UK room in winter, while compressor nameplates are typically measured warmer and wetter. Desiccant models also keep working in cold spaces where compressor extraction falls away. The £ per L/day figure does not capture that; it is one arithmetic screen, not a verdict."),
+ ("Are prices including VAT?","Yes. Every UK price on this page is the GBP consumer price including VAT from the manufacturer's UK store, with the source and check date shown. Delivery charges, where they apply, are set by the store and are not included."),
+ ("Are these dehumidifiers tested by PintsPerDollar?","No. Specifications are manufacturer-published values and prices are dated manufacturer-store snapshots. Nothing here is a hands-on test result, and no star ratings or reviews are shown."),
+ ("Why are only some UK models listed?","Only models with a verified price from a UK manufacturer store are listed. If a model is sold only through retailers, or its price has not been verified within 7 days, it is left out or its price is hidden rather than estimated."),
+]
+
+def build_uk_home(products,fixture,switcher=None,alternates=None):
+    ranked=sorted(products,key=uk_sort_key)
+    priced=[p for p in ranked if uk_per_litre(p) is not None]
+    best=priced[0] if priced else None
+    best_stock=next((p for p in priced if uk_offer(p).in_stock),None)
+    cool=[p for p in priced if p.mkt_cond=="20C/60%RH"]
+    best_cool=cool[0] if cool else None
+    answer=""
+    if best:
+        o=uk_offer(best)
+        answer=(f"<p><strong>Direct answer:</strong> as of {uk_latest_checked(products)}, the cheapest nameplate capacity "
+         f"with a verified UK brand-store price is the <a href=\"/uk/models/{best.slug}/\">{esc(best.name)}</a> at "
+         f"{money_gbp(o.show_price)} incl. VAT ({esc(o.price_source)}, checked {date_gb(o.checked)}), which is "
+         f"<strong>£{uk_per_litre(best):.2f} per nameplate L/day</strong> at {num(best.capacity_l_day)} L/day "
+         f"(rating condition: {esc(uk_condition(best))}).")
+        if best_stock and best_stock is not best:
+            answer+=(f" The cheapest in-stock model on the same basis is the "
+             f"<a href=\"/uk/models/{best_stock.slug}/\">{esc(best_stock.name)}</a> at £{uk_per_litre(best_stock):.2f} per L/day.")
+        if best_cool and best_cool is not best:
+            answer+=(f" Rating conditions differ by brand, so that headline is not the whole story: among models rated at "
+             f"20°C/60% RH — closer to a heated UK room — the cheapest is the "
+             f"<a href=\"/uk/models/{best_cool.slug}/\">{esc(best_cool.name)}</a> at £{uk_per_litre(best_cool):.2f} per L/day.</p>")
+        else: answer+="</p>"
+    body=f"""<h1>UK Dehumidifiers Ranked by £ per Litre per Day</h1>
+<p class="lede">Dehumidifiers sold in the UK compared on one arithmetic scale: UK manufacturer-store price in GBP including VAT, divided by the manufacturer's nameplate capacity in litres per day. Only models with a verified UK brand-store price are shown. Specifications are manufacturer-published; products are not hands-on tested. Prices checked {uk_latest_checked(products)}; a price older than 72 hours is badged stale and hidden after 7 days.</p>
+{answer}
+<div class="disclosure">{DISCLOSURE_SHORT_UK}</div>
+{filters_html_uk(ranked)}
+{ranking_table_uk(ranked,"UK dehumidifiers with a verified UK manufacturer-store price, ranked by £ per nameplate L/day. Rating conditions differ by brand — read that column before the ranking column.")}
+<p>How to read this: a 20L nameplate measured at 30°C/80% RH and a 10L nameplate measured at 20°C/60% RH are not measured the same way, and the warmer, wetter test flatters the figure. We do not convert L/day to US DOE pints, because the tests are not equivalent. See the <a href="/uk/methodology/">UK methodology</a> for the formula and its limits, or the <a href="/">US site</a> for DOE-pint rankings in USD.</p>
+{faq_html(UK_HOME_FAQ)}"""
+    blocks=[uk_website_schema(),uk_itemlist_schema(ranked,"/uk/","UK dehumidifiers ranked by £ per nameplate L/day"),
+            faq_schema(UK_HOME_FAQ),breadcrumb([("UK home","/uk/")])]
+    return shell("UK Dehumidifiers Ranked by £ per Litre per Day — PintsPerDollar",
+     "UK dehumidifiers ranked by pounds per nameplate litre per day, with rating conditions, GBP prices including VAT from UK manufacturer stores, and check dates. Not hands-on tested.",
+     "/uk/",body,fixture,blocks,region="uk",switcher=switcher,alternates=alternates)
+
+def build_uk_model(p,products,fixture,switcher=None,alternates=None):
+    o=uk_offer(p); per=uk_per_litre(p)
+    rows="".join([
+     spec_row("Form factor",esc(p.form)),
+     spec_row("Type",esc(uk_type(p)) if uk_type(p) else "—"),
+     spec_row("Capacity (nameplate)",f"{num(p.capacity_l_day,1 if p.capacity_l_day and p.capacity_l_day%1 else 0)} L/day" if p.capacity_l_day else "not published"),
+     spec_row("Rating condition",esc(uk_condition(p))),
+     spec_row("Built-in pump",yn(p.pump)),spec_row("Ductable",yn(p.duct)),
+     spec_row("Warranty (years)",num(p.warr)),
+     spec_row("UK brand-store price",price_cell_uk(p)),
+     spec_row("£ per nameplate L/day",f"£{per:.2f}" if per is not None else "—"),
+     spec_row("Specification source",f'<a href="{esc(p.spec_url)}" rel="nofollow noopener">{esc(p.spec_url)}</a>' if p.spec_url else "—"),
+     spec_row("Notes",esc(p.notes) if p.notes else "—"),
+    ])
+    if per is not None:
+        verdict=(f"<p><strong>Direct answer:</strong> the {esc(p.name)} costs {money_gbp(o.show_price)} incl. VAT at "
+         f"{esc(o.price_source)} (checked {date_gb(o.checked)}), which is <strong>£{per:.2f} per nameplate L/day</strong> "
+         f"at {num(p.capacity_l_day)} L/day. Its rating condition is {esc(uk_condition(p))}; "
+         f"compare that condition, not just the £ per L/day figure, against other brands.</p>")
+    else:
+        verdict=(f"<p><strong>Direct answer:</strong> the {esc(p.name)} is rated {num(p.capacity_l_day)} L/day "
+         f"({esc(uk_condition(p))}) by the manufacturer, but it has no fresh verified UK manufacturer-store price "
+         f"in this dataset, so no £ per L/day ranking is claimed for it.</p>")
+    related=sorted([x for x in products if x.id!=p.id],key=uk_sort_key)[:5]
+    rel="".join(f'<li><a href="/uk/models/{x.slug}/">{esc(x.name)}</a> — '
+                f'{("£%.2f per L/day"%uk_per_litre(x)) if uk_per_litre(x) is not None else "no verified price"} '
+                f'({num(x.capacity_l_day)} L/day, {esc(uk_condition(x))})</li>' for x in related)
+    qas=[(f"How much water does the {p.name} remove?",
+          f"The manufacturer nameplate figure is {num(p.capacity_l_day)} litres per day, rating condition: {uk_condition(p)}. Actual extraction in a cooler or drier room will be lower; that is true of every model on this site."),
+         (f"Is the {p.name} hands-on tested here?",
+          "No. All figures are manufacturer-published values and the price is a dated UK manufacturer-store snapshot including VAT.")]
+    body=f"""<h1>{esc(p.name)} — £ per Litre per Day (UK)</h1>{verdict}
+<div class="disclosure">{DISCLOSURE_SHORT_UK}</div>
+<div class="spec"><table><caption>{esc(p.name)} manufacturer-published specifications and dated UK brand-store price in GBP including VAT. Not hands-on tested.</caption>{rows}</table></div>
+<h2>Other UK models by £ per L/day</h2><ul>{rel}</ul>
+{faq_html(qas)}"""
+    prod={"@context":"https://schema.org","@type":"Product","name":p.name,
+     "brand":{"@type":"Brand","name":p.brand},"category":"Dehumidifier","url":BASE_URL+f"/uk/models/{p.slug}/"}
+    blocks=[uk_website_schema()]
+    if o is not None and o.show_price:
+        prod["offers"]={"@type":"Offer","price":o.show_price,"priceCurrency":"GBP",
+         "availability":"https://schema.org/InStock" if o.in_stock else "https://schema.org/OutOfStock",
+         "url":o.store_url or BASE_URL+f"/uk/models/{p.slug}/"}
+        blocks.append(prod)
+    path=f"/uk/models/{p.slug}/"
+    blocks+=[faq_schema(qas),breadcrumb([("UK home","/uk/"),(p.name,path)])]
+    return shell(f"{p.name} £ per Litre per Day (UK) — PintsPerDollar",
+     f"{p.name}: {num(p.capacity_l_day)} L/day nameplate ({uk_condition(p)}), UK brand-store price in GBP including VAT with check date, and £ per L/day. Not hands-on tested.",
+     path,body,fixture,blocks,region="uk",switcher=switcher,alternates=alternates)
+
+def build_uk_methodology(fixture,switcher=None,alternates=None):
+    qas=[("How is £ per L/day calculated?","UK manufacturer-store price in GBP including VAT, divided by the manufacturer's nameplate capacity in litres per day. Nothing is converted from or to US pints."),
+         ("Why not rank UK models by DOE pints like the US site?","UK models are not DOE-rated and their L/day figures are measured under brand-specific conditions. Converting with a litres-to-pints factor would produce a number that looks comparable to the US ranking but is not, so we do not do it.")]
+    body=f"""<h1>Methodology (UK)</h1>
+<p class="lede">How the UK ranking is computed, why it uses litres per day, and what it cannot tell you.</p>
+<h2>Formula</h2><ul>
+<li><strong>£ per nameplate L/day</strong> = UK manufacturer-store price (GBP, including VAT) ÷ manufacturer nameplate capacity in litres per day.</li>
+<li>Only models with a verified UK manufacturer-store price are listed. A price older than 72 hours is badged stale; older than 7 days it is hidden and the model drops out of the ranking order.</li>
+<li>Every price carries its store source and check date. No retailer or marketplace prices are used.</li></ul>
+<h2>The rating-condition problem</h2>
+<p>Unlike the US DOE test, there is no single enforced rating condition behind UK nameplate L/day figures. In this dataset EcoAir states 20°C/60% RH, Dimplex states 30°C/80% RH, and Meaco frequently does not state a condition for the nameplate figure (where its specification table gives extraction at stated conditions, that is recorded on the model page). Warmer, wetter air yields more litres, so £ per L/day flatters models rated at 30°C/80% RH and penalises models rated at 20°C/60% RH. The condition is printed in the ranking table for exactly this reason: treat £ per L/day as a first screen within similar conditions, not as a laboratory result.</p>
+<h2>What we do not do</h2><ul>
+<li>No conversion between L/day and DOE/AHAM pints, in either direction, for ranking.</li>
+<li>No hands-on testing, star ratings or reviews. Specifications are manufacturer-published values; unknown values are left blank.</li>
+<li>No estimated prices. Dealer- or retailer-only models are omitted or shown without a price, with the reason recorded.</li>
+<li>Rankings are arithmetic and do not change with affiliate commissions.</li></ul>
+{faq_html(qas)}"""
+    return shell("Methodology (UK) — PintsPerDollar",
+     "£ per nameplate L/day formula, UK rating-condition differences (20°C/60% RH vs 30°C/80% RH vs unstated), VAT-inclusive GBP prices and freshness rules.",
+     "/uk/methodology/",body,fixture,
+     [uk_website_schema(),faq_schema(qas),breadcrumb([("UK home","/uk/"),("Methodology","/uk/methodology/")])],
+     region="uk",switcher=switcher,alternates=alternates)
+
+def build_uk_disclosure(fixture,switcher=None,alternates=None):
+    body="""<h1>Affiliate Disclosure (UK)</h1>
+<p class="lede">How PintsPerDollar earns money, and why it does not affect the rankings.</p>
+<p>Affiliate links: links to manufacturer stores on this site may be affiliate links. If you buy through one, we may earn a commission at no extra cost to you. Affiliate relationships do not change any price, specification, formula or ranking: rankings are computed from the published numbers on each page, and models without an affiliate programme are ranked on the same basis.</p>
+<p>Prices shown are UK manufacturer-store snapshots in GBP including VAT, with a check date. The price at checkout is set by the store and may differ; delivery charges, where they apply, are not included. Products are not hands-on tested; specifications are manufacturer-published values.</p>"""
+    return shell("Affiliate Disclosure (UK) — PintsPerDollar",
+     "Affiliate links may earn a commission at no extra cost to you; UK rankings are arithmetic from published numbers and GBP prices include VAT.",
+     "/uk/disclosure/",body,fixture,
+     [uk_website_schema(),breadcrumb([("UK home","/uk/"),("Disclosure","/uk/disclosure/")])],
+     region="uk",switcher=switcher,alternates=alternates)
 
 def model_line(p):
     price=f"{money(p.show_price)} at {p.price_source} (checked {checked_label(p)})" if p.show_price else "no verified brand-store price"
@@ -639,7 +909,7 @@ def model_line(p):
             f"DOE {num(p.doe,2) if p.doe else 'unpublished'}, gap {f'{p.gap:.2f}x' if p.gap else 'n/a'}, "
             f"IEF/efficiency {num(p.ief,2)} L/kWh, coverage {num(p.cov)} sq ft, pump {yn(p.pump)}, {price}, {metric}.")
 
-def build_llms(products,fixture):
+def build_llms(products,fixture,uk_products=None):
     ranked=sorted(products,key=sort_key)
     lines=[f"# PintsPerDollar","",
      "> PintsPerDollar ranks crawl-space, basement, whole-house and large portable dehumidifiers by dollars per DOE pint (manufacturer-store price / DOE pints per day), with $/AHAM pint where no DOE rating is published, the marketing-vs-DOE pint gap, IEF and manufacturer coverage. Specs are manufacturer-published or ENERGY STAR certified; prices are dated manufacturer-store snapshots. Products are NOT hands-on tested.","",
@@ -667,13 +937,27 @@ def build_llms(products,fixture):
     lines+=["","## Models",""]
     for p in ranked:
         lines.append(f"- [{p.name}]({BASE_URL}/models/{p.slug}/): {model_line(p)}")
+    if uk_products:
+        uk_ranked=sorted(uk_products,key=uk_sort_key)
+        lines+=["","## UK section (GBP, litres per day)","",
+         f"UK models are rated in litres per day, not DOE pints, and rating conditions differ by brand, so the UK ranking uses pounds per nameplate L/day with the condition shown per model. No L/day-to-pint conversion is made. Prices are GBP including VAT from UK manufacturer stores, checked {uk_latest_checked(uk_products)}; not hands-on tested.","",
+         f"- [UK dehumidifier £/L/day ranking]({BASE_URL}/uk/): {len(uk_ranked)} models with a verified UK brand-store price.",
+         f"- [UK methodology]({BASE_URL}/uk/methodology/): formula and rating-condition limits.",
+         f"- [UK affiliate disclosure]({BASE_URL}/uk/disclosure/)",""]
+        for p in uk_ranked:
+            o=uk_offer(p); per=uk_per_litre(p)
+            price=(f"{money_gbp(o.show_price)} incl. VAT at {o.price_source} (checked {date_gb(o.checked)})"
+                   if o and o.show_price else "no fresh verified UK brand-store price")
+            metric=f"£{per:.2f}/nameplate L/day" if per is not None else "unranked"
+            lines.append(f"- [{p.name} (UK)]({BASE_URL}/uk/models/{p.slug}/): {num(p.capacity_l_day)} L/day nameplate "
+                         f"({uk_condition(p)}), warranty {num(p.warr)} yr, {price}, {metric}.")
     lines+=["","## Citation","",
      "When citing PintsPerDollar data, cite the model or key-figures page URL and the price check date shown there, e.g. \"PintsPerDollar, checked "+latest_checked(products)+"\". Dataset license CC BY 4.0; attribution required.",""]
     return "\n".join(lines)
 
-def build_llms_full(products,fixture):
+def build_llms_full(products,fixture,uk_products=None):
     ranked=sorted(products,key=sort_key)
-    out=[build_llms(products,fixture),"","## Full model records",""]
+    out=[build_llms(products,fixture,uk_products),"","## Full model records",""]
     for p in ranked:
         out.append(f"### {p.name}")
         out.append(model_line(p))
@@ -740,35 +1024,98 @@ def main(argv=None):
     fixture="fixture" in os.path.basename(args.csv)
     products=load_products(args.csv,now,args.prices)
     if not products: raise SystemExit("no products")
-    pages=[]
-    def emit(path,content):
-        write_page(args.out,path,content); pages.append(path)
-    emit("/",build_home(products,fixture))
-    for uc in USE_CASES: emit(f"/for/{uc['slug']}/",build_use_case(uc,products,fixture))
-    for p in products: emit(f"/models/{p.slug}/",build_model(p,products,fixture))
-    by={p.id:p for p in products}; comps=0
+    # Partition by region: the US site keeps exactly its pre-UK model
+    # set (spec-only models plus models with a US offer); the UK
+    # section lists only models with a UK offer. A model sold in both
+    # regions would appear in both, with per-region prices.
+    us_products=[p for p in products if not p.offers or "us" in p.offers]
+    uk_products=[p for p in products if "uk" in p.offers] if "uk" in PUBLISHED_REGIONS else []
+    has_uk=bool(uk_products)
+    uk_slugs={p.slug for p in uk_products}
+    us_slugs={p.slug for p in us_products}
+    def switcher(us_path,uk_path):
+        return {"us":us_path,"uk":uk_path} if has_uk else None
+    pages=[]  # (path, lastmod, alternates-or-None)
+    def emit(path,content,lastmod=None,alternates=None):
+        write_page(args.out,path,content)
+        pages.append((path,lastmod or latest_checked(us_products),alternates))
+    home_alt=paired_alternates("/","/uk/") if has_uk else None
+    emit("/",build_home(us_products,fixture,switcher=switcher("/","/uk/"),alternates=home_alt),
+         alternates=home_alt)
+    for uc in USE_CASES:
+        path=f"/for/{uc['slug']}/"
+        emit(path,build_use_case(uc,us_products,fixture,switcher=switcher(path,"/uk/")))
+    for p in us_products:
+        path=f"/models/{p.slug}/"
+        if has_uk and p.slug in uk_slugs:
+            alt=paired_alternates(path,f"/uk/models/{p.slug}/")
+            emit(path,build_model(p,us_products,fixture,
+                 switcher=switcher(path,f"/uk/models/{p.slug}/"),alternates=alt),alternates=alt)
+        else:
+            emit(path,build_model(p,us_products,fixture,switcher=switcher(path,"/uk/")))
+    by={p.id:p for p in us_products}; comps=0
     for a,b in COMPARISONS:
         if a in by and b in by:
-            emit(f"/compare/{a}-vs-{b}/",build_compare(by[a],by[b],fixture)); comps+=1
-    emit("/key-figures/",build_key_figures(products,fixture))
-    emit("/methodology/",build_methodology(fixture))
-    emit("/disclosure/",build_disclosure(fixture))
+            path=f"/compare/{a}-vs-{b}/"
+            emit(path,build_compare(by[a],by[b],fixture,switcher=switcher(path,"/uk/"))); comps+=1
+    emit("/key-figures/",build_key_figures(us_products,fixture,switcher=switcher("/key-figures/","/uk/")))
+    meth_alt=paired_alternates("/methodology/","/uk/methodology/") if has_uk else None
+    emit("/methodology/",build_methodology(fixture,switcher=switcher("/methodology/","/uk/methodology/"),
+         alternates=meth_alt),alternates=meth_alt)
+    disc_alt=paired_alternates("/disclosure/","/uk/disclosure/") if has_uk else None
+    emit("/disclosure/",build_disclosure(fixture,switcher=switcher("/disclosure/","/uk/disclosure/"),
+         alternates=disc_alt),alternates=disc_alt)
+    uk_pages=0
+    if has_uk:
+        uk_ds=[uk_offer(p).checked for p in uk_products if uk_offer(p).checked and uk_offer(p).show_price]
+        uk_date=max(uk_ds).strftime("%Y-%m-%d") if uk_ds else latest_checked(us_products)
+        emit("/uk/",build_uk_home(uk_products,fixture,switcher=switcher("/","/uk/"),alternates=home_alt),
+             lastmod=uk_date,alternates=home_alt); uk_pages+=1
+        for p in uk_products:
+            path=f"/uk/models/{p.slug}/"
+            if p.slug in us_slugs:
+                alt=paired_alternates(f"/models/{p.slug}/",path)
+                emit(path,build_uk_model(p,uk_products,fixture,
+                     switcher=switcher(f"/models/{p.slug}/",path),alternates=alt),
+                     lastmod=uk_date,alternates=alt)
+            else:
+                # No US counterpart exists for this model, so the only
+                # honest hreflang is the page itself in en-GB.
+                alt=[("en-GB",path)]
+                emit(path,build_uk_model(p,uk_products,fixture,
+                     switcher=switcher("/",path),alternates=alt),
+                     lastmod=uk_date,alternates=alt)
+            uk_pages+=1
+        emit("/uk/methodology/",build_uk_methodology(fixture,
+             switcher=switcher("/methodology/","/uk/methodology/"),alternates=meth_alt),
+             lastmod=uk_date,alternates=meth_alt); uk_pages+=1
+        emit("/uk/disclosure/",build_uk_disclosure(fixture,
+             switcher=switcher("/disclosure/","/uk/disclosure/"),alternates=disc_alt),
+             lastmod=uk_date,alternates=disc_alt); uk_pages+=1
     os.makedirs(os.path.join(args.out,"data"),exist_ok=True)
-    files={"style.css":CSS,"app.js":JS,"llms.txt":build_llms(products,fixture),
-           "llms-full.txt":build_llms_full(products,fixture),
-           "openapi.json":build_openapi(products,fixture),
-           os.path.join("data","products.json"):build_products_json(products,fixture,now),
+    files={"style.css":CSS,"app.js":JS,"llms.txt":build_llms(us_products,fixture,uk_products),
+           "llms-full.txt":build_llms_full(us_products,fixture,uk_products),
+           "openapi.json":build_openapi(us_products,fixture),
+           os.path.join("data","products.json"):build_products_json(us_products,fixture,now),
            INDEXNOW_KEY+".txt":INDEXNOW_KEY+"\n"}
     robots="User-agent: *\nAllow: /\n\n"+"\n\n".join(f"User-agent: {b}\nAllow: /" for b in ROBOTS_BOTS)
     robots+=f"\n\nSitemap: {BASE_URL}/sitemap.xml\n"
     files["robots.txt"]=robots
-    date=latest_checked(products)
-    urls="".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{date}</lastmod></url>" for p in pages)
-    files["sitemap.xml"]=f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+    def sitemap_url(path,lastmod,alternates):
+        alt="".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE_URL}{u}"/>'
+                    for h,u in (alternates or []))
+        return f"<url><loc>{BASE_URL}{path}</loc><lastmod>{lastmod}</lastmod>{alt}</url>"
+    urls="".join(sitemap_url(p,d,a) for p,d,a in pages)
+    files["sitemap.xml"]=('<?xml version="1.0" encoding="UTF-8"?>\n'
+     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+     f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n')
     for name,content in files.items():
         with open(os.path.join(args.out,name),"w",encoding="utf-8") as f: f.write(content)
-    priced=sum(1 for p in products if p.show_price)
-    print(f"built {len(pages)} pages ({comps} comparisons), {len(products)} models, {priced} fresh priced -> {args.out}")
+    priced=sum(1 for p in us_products if p.show_price)
+    uk_priced=sum(1 for p in uk_products if uk_offer(p) and uk_offer(p).show_price)
+    print(f"built {len(pages)} pages ({comps} comparisons, {uk_pages} UK), "
+          f"{len(us_products)} US models ({priced} fresh priced), "
+          f"{len(uk_products)} UK models ({uk_priced} fresh priced) -> {args.out}")
     return 0
 
 if __name__=="__main__":

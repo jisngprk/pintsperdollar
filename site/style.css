@@ -5,6 +5,8 @@
 header .wrap{padding-top:14px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
 .logo{font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}.logo span{color:var(--accent)}
 nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}nav a{color:var(--muted);text-decoration:none}
+.region-switch{margin-left:auto;font-size:14px;color:var(--muted)}.region-switch a{color:var(--muted);text-decoration:none}
+.region-switch .current{color:var(--fg);font-weight:700}
 h1{font-size:26px;line-height:1.25;margin:8px 0 10px}h2{font-size:19px;margin:28px 0 8px}p{margin:8px 0}
 .lede{color:var(--muted);max-width:72ch}.disclosure{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
 .fixture-banner{background:var(--oos);color:var(--oos-fg);font-weight:700;text-align:center;padding:10px}
